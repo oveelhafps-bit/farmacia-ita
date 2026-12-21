@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drogaria Ita Farma – remédio em casa no Jardim Grimaldi</title>
+<meta name="description" content="Drogaria Ita Farma no Jardim Grimaldi, São Paulo. Peça remédios pelo WhatsApp com entrega por motoboy, Farmácia Popular, ofertas da semana e farmacêutico para tirar dúvidas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drogaria Ita Farma – remédio em casa sem sair do sofá">
+<meta property="og:description" content="Peça pelo WhatsApp e o motoboy da loja entrega no Grimaldi, Teotônio Vilela, Sapopemba e arredores.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D91823'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='900' font-style='italic' font-size='30' fill='%23fff'%3ERx%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Pharmacy", "name": "Drogaria Ita Farma", "telephone": "+55-11-2702-6590", "url": "https://farmaciaita.com.br/", "address": {"@type": "PostalAddress", "streetAddress": "Av. Sapopemba, 9378", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "03988-000", "addressCountry": "BR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "13:00"}], "areaServed": ["Jardim Grimaldi", "Teotônio Vilela", "Vila Portuguesa", "Sapopemba", "São Mateus"]}</script>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#D91823">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D91823;--red-d:#B5121C;--red-l:#FF4B55;--ink:#1A1414;--night:#140F0F;
+  --rose:#FFF4F4;--rose-2:#FFE6E8;--muted:#5E4C4C;--line:#3A2F2F;
+  --yellow:#FFE14D;--green:#1B8A4B;--mint:#7CF2A9;
+  --wrap:1200px;--pad:clamp(20px,4vw,32px);--sec:clamp(72px,9vw,120px);
+  --r-lg:24px;--r-md:18px;--r-sm:12px;--shadow:6px 6px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--red);font-family:Archivo,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+img,svg{display:block}
+[id]{scroll-margin-top:84px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+.sec{padding-block:var(--sec)}
+.page{overflow:hidden}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* type */
+.display{margin:0;font-weight:900;font-stretch:64%;line-height:.9;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+.h2{font-size:clamp(50px,7.4vw,84px)}
+.lead{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.6}
+.small{font-size:14px;line-height:1.5;color:var(--muted)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.sec-head p{margin:0;max-width:34ch;font-size:16px;line-height:1.5;color:var(--muted);font-weight:600}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:900;font-size:17px;text-decoration:none;border:3px solid transparent;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:var(--red);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn-red:hover{background:var(--red-d);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--yellow)}
+.btn-ghost{border-color:#fff;color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink)}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;transition:box-shadow .2s,background .2s}
+.top.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.25),0 10px 28px -16px rgba(0,0,0,.5)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-stretch:72%;font-size:30px;text-decoration:none;letter-spacing:.01em}
+.logo i{width:40px;height:40px;border-radius:11px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:900;font-style:italic;font-stretch:100%;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.nav{display:flex;gap:4px}
+.nav a{font-weight:700;font-size:15px;text-decoration:none;padding:8px 12px;border-radius:999px;transition:background .15s}
+.nav a:hover{background:rgba(0,0,0,.18)}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.open{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:rgba(0,0,0,.2);padding:9px 14px;border-radius:999px;white-space:nowrap}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(124,242,169,.25)}
+.open.fechado::before{background:#FFB4B8;box-shadow:none}
+.top-cta{min-height:44px;padding:0 18px;font-size:15px;border-width:2px;box-shadow:3px 3px 0 var(--ink)}
+
+/* hero */
+.hero{background:var(--red);color:#fff;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,64px);align-items:center;padding-block:clamp(28px,5vw,56px) 24px}
+.hero-txt{display:flex;flex-direction:column;gap:28px}
+.h1{font-size:clamp(60px,8.6vw,112px)}
+.h1 span{display:block}
+.word{display:inline-block!important;background:#fff;color:var(--ink);padding:.02em .16em 0;border-radius:14px;margin-bottom:.08em;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.5deg);transform-origin:left bottom}
+.word b{display:inline-block;font-weight:inherit;transition:opacity .25s,transform .25s}
+.word b.out{opacity:0;transform:translateY(-.2em)}
+.hero .lead{max-width:44ch;color:#FFECEC}
+.chips{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.rate{display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:16px;padding:8px 14px 8px 12px}
+.rate b{font-weight:900;font-size:28px;font-stretch:80%}
+.rate span{display:flex;flex-direction:column;font-size:12px;line-height:1.35;color:#E6DADA}
+.rate em{font-style:normal;color:var(--yellow);letter-spacing:2px;font-size:13px}
+.chip{display:flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.45);border-radius:16px;padding:8px 13px;font-weight:800;font-size:14px;white-space:nowrap}
+.chip svg{flex:none}
+
+/* order card */
+.order{position:relative}
+.card{background:#fff;color:var(--ink);border-radius:26px;padding:12px;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.card-h{padding:12px 12px 4px;display:flex;justify-content:space-between;align-items:center}
+.card-h b{font-weight:900;font-stretch:70%;font-size:30px;text-transform:uppercase;line-height:1}
+.card-h span{font-size:13px;font-weight:700;color:var(--green);display:flex;align-items:center;gap:6px}
+.card-h span::before{content:"";width:7px;height:7px;border-radius:50%;background:#22B35E}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--rose-2);border-radius:16px;padding:5px;margin:10px 4px 0}
+.aba{font:inherit;font-weight:700;font-size:14px;line-height:1.2;padding:10px 6px;border-radius:12px;border:0;cursor:pointer;background:transparent;color:var(--ink);min-height:46px;transition:background .15s,color .15s}
+.aba:hover{background:rgba(255,255,255,.7)}
+.aba[aria-selected=true]{background:var(--ink);color:#fff;font-weight:800}
+.form{padding:16px 12px 10px;display:grid;gap:12px}
+.form label{display:grid;gap:7px;font-size:14px;font-weight:800}
+.form textarea{font:inherit;font-weight:400;font-size:16px;line-height:1.4;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;resize:none;min-height:56px;background:#fff;transition:box-shadow .15s}
+.form textarea:focus{outline:none;box-shadow:0 0 0 4px var(--yellow)}
+.bubble{position:relative;background:#E3F6E9;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;line-height:1.5;color:#14432A;margin-left:6px}
+.bubble::before{content:"";position:absolute;left:-7px;top:0;border-top:10px solid #E3F6E9;border-left:8px solid transparent}
+.bubble small{display:block;font-size:11px;font-weight:800;color:var(--green);margin-bottom:3px;letter-spacing:.02em}
+.form .btn{width:100%;min-height:58px;font-size:18px}
+.note{font-size:13px;color:var(--muted);text-align:center;line-height:1.45;margin:0}
+.badge{position:absolute;right:-30px;top:-62px;width:122px;height:122px;z-index:3}
+.badge .ring{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge .core{position:absolute;inset:0;display:grid;place-items:center}
+.badge .core span{width:50px;height:50px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center}
+
+/* road */
+.road{position:relative;height:196px;overflow:hidden}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 28px,transparent 28px 54px)}
+.rider{position:absolute;bottom:14px;left:0;display:flex;align-items:flex-end;gap:12px;animation:drive 12s linear infinite}
+.rider .pill{margin-bottom:22px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;white-space:nowrap;padding:8px 14px;border-radius:999px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+
+/* ticker */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;border-block:3px solid var(--ink)}
+.ticker-in{display:flex;gap:36px;width:max-content;padding:16px 0;font-weight:900;font-stretch:72%;font-size:clamp(22px,2.4vw,28px);text-transform:uppercase;white-space:nowrap;animation:tick 34s linear infinite}
+.ticker-in i{font-style:normal;color:var(--red-l)}
+
+/* steps */
+.white{background:#fff}
+.steps-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(40px,6vw,80px);align-items:center}
+.rx{position:relative;justify-self:center;width:100%;max-width:340px}
+.rx-paper{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:26px 24px;transform:rotate(-3deg);box-shadow:12px 12px 0 var(--red);overflow:hidden;aspect-ratio:3/4}
+.rx-paper header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.rx-paper header b{font-weight:900;font-stretch:72%;font-size:22px}
+.rx-paper header span{font-weight:900;font-style:italic;font-size:28px;color:var(--red)}
+.ln{height:10px;border-radius:6px;background:#EEE4E4}
+.ln.d{height:12px;background:#D4C6C6}
+.rx-lines{display:grid;gap:14px;margin-top:22px}
+.rx-item{display:flex;gap:10px;align-items:center;margin-top:10px}
+.rx-item::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.scan{position:absolute;left:0;right:0;top:40%;height:3px;background:#22B35E;box-shadow:0 0 18px 6px rgba(34,179,94,.38);animation:scan 4.5s ease-in-out infinite}
+.stamp{position:absolute;right:18px;bottom:26px;border:3px solid var(--green);color:var(--green);border-radius:10px;padding:8px 12px;font-weight:900;font-size:16px;line-height:1.1;transform:rotate(-12deg);background:rgba(255,255,255,.92);animation:stamp 4.5s ease-out infinite alternate}
+.stamp small{display:block;font-size:11px;font-weight:700}
+.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{border:3px solid var(--ink);border-radius:var(--r-lg);padding:22px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);background:#fff}
+.step .n{font-weight:900;font-stretch:62%;font-size:68px;line-height:.8;color:var(--red);margin-bottom:6px}
+.step div{display:flex;flex-direction:column;gap:6px}
+.step b{font-size:19px}
+.step span{font-size:15px;line-height:1.45;color:var(--muted)}
+.step.hot{background:var(--red);color:#fff}
+.step.hot .n,.step.hot span{color:#fff}
+.legal{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;line-height:1.5;color:var(--muted);background:var(--rose);border-radius:var(--r-sm);padding:12px 14px}
+.legal svg{flex:none;margin-top:1px}
+
+/* catalog */
+.rose{background:var(--rose)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{background:#fff;border:3px solid var(--ink);border-radius:var(--r-lg);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:176px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.cat:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.cat .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:auto}
+.cat b{font-size:19px;line-height:1.2;margin-top:18px;overflow-wrap:break-word}
+.cat span{font-size:14px;line-height:1.4;color:var(--muted)}
+.cat .go{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cat .go svg{flex:none;opacity:.35;transition:opacity .2s,transform .2s}
+.cat:hover .go svg{opacity:1;transform:translateX(3px)}
+.cat.hot{background:var(--red);color:#fff}
+.cat.hot span{color:#FFE3E5}
+
+/* offers */
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tag{position:relative;background:var(--yellow);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:12px;border:3px solid var(--ink);box-shadow:var(--shadow);transition:transform .25s}
+.tag:hover{transform:rotate(-1.2deg) translateY(-4px)}
+.tag .hole{position:absolute;top:12px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid var(--ink);z-index:1}
+.tag .off{position:absolute;top:24px;right:24px;z-index:1;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:6px 10px;border-radius:999px;border:2px solid var(--ink);transform:rotate(6deg)}
+.shot{aspect-ratio:1/1;border-radius:16px;background:#fff;display:grid;place-items:center;border:2px solid var(--ink);overflow:hidden}
+.shot svg{width:46%;height:auto}
+.tag .name{font-size:17px;font-weight:800;line-height:1.25;min-height:2.5em}
+.tag .row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;border-top:3px dashed var(--ink);padding-top:14px;gap:10px}
+.price{display:flex;flex-direction:column}
+.shot img{width:100%;height:100%;object-fit:contain;background:#fff}
+.tag .det{font-size:13px;color:var(--muted);margin-top:-6px}
+.of-vazio{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:3px dashed var(--ink);border-radius:var(--r-lg);padding:28px;background:var(--rose)}
+.of-vazio b{font-size:22px}.of-vazio span{color:var(--muted);font-size:17px}
+.of-vazio .btn{margin-top:6px}
+.price s{font-size:13px;color:var(--muted)}
+.price b{font-weight:900;font-stretch:66%;font-size:36px;line-height:.95}
+.price b small{font-size:.5em;vertical-align:.7em;margin-right:2px}
+.tag .btn{min-height:46px;padding:0 18px;font-size:15px;background:var(--ink);color:#fff;border:0;width:100%}
+.tag .btn:hover{background:var(--red)}
+
+/* popular */
+.dark{background:var(--ink);color:#fff}
+.pop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,72px);align-items:center}
+.big{white-space:nowrap;font-weight:900;font-stretch:62%;font-size:clamp(130px,17vw,220px);line-height:.78;color:var(--red-l);letter-spacing:-.02em}
+.big-sub{display:block;font-weight:900;font-stretch:72%;font-size:clamp(26px,3vw,34px);text-transform:uppercase;margin-top:14px}
+.pop-txt{display:flex;flex-direction:column;gap:18px}
+.pop-txt .display{font-size:clamp(40px,4.6vw,54px)}
+.pop-txt p{margin:0;font-size:18px;line-height:1.6;color:#E6DADA}
+.needs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.needs li{display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px}
+.needs li i{font-style:normal;width:30px;height:30px;border-radius:9px;background:rgba(255,75,85,.16);color:var(--red-l);display:grid;place-items:center;font-weight:900;flex:none}
+.pop-txt .btn{align-self:flex-start;margin-top:6px;box-shadow:4px 4px 0 #000;border-color:#000}
+
+/* pharmacist */
+.care{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.box{border:3px solid var(--ink);border-radius:26px;padding:clamp(22px,3vw,32px);box-shadow:10px 10px 0 var(--ink)}
+.ph{background:#fff;display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:center}
+.ph .pic{width:132px;aspect-ratio:4/5;border-radius:18px;background:var(--rose-2);display:grid;place-items:center;border:2px solid var(--ink);overflow:hidden}
+.ph .who{display:flex;flex-direction:column;gap:8px;min-width:0}
+.eyebrow{font-size:13px;font-weight:800;color:var(--red)}
+.ph .who b{font-weight:900;font-stretch:70%;font-size:clamp(26px,2.6vw,32px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.ph .who p{margin:4px 0 0;font-size:16px;line-height:1.5}
+.serv{background:var(--red);color:#fff;display:flex;flex-direction:column;gap:16px}
+.serv .display{font-size:clamp(38px,4vw,46px)}
+.serv ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.serv li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.18)}
+.serv li svg{flex:none}
+.serv li b{font-size:18px}
+.serv li span{margin-left:auto;font-size:14px;color:#FFE3E5;text-align:right}
+
+/* store */
+.night{background:var(--night);color:#fff}
+.store-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,64px);align-items:center}
+.store-txt{display:flex;flex-direction:column;gap:20px}
+.store-txt p{margin:0;font-size:18px;line-height:1.6;color:#E6DADA}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:17px;border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:0}
+.hours dt{color:#BFB0B0}
+.hours dd{margin:0;font-weight:800}
+.hours .today{color:var(--mint)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.front{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;border:3px solid #2E2323;background:#1B1414}
+
+/* faq */
+.faq-wrap{max-width:860px}
+.faq-i{border-top:3px solid var(--ink)}
+.faq-i:last-child{border-bottom:3px solid var(--ink)}
+.faq-b{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;background:none;border:0;font:inherit;font-weight:800;font-size:clamp(18px,2vw,21px);text-align:left;cursor:pointer;color:var(--ink)}
+.faq-b span{flex:none;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;transition:transform .25s,background .2s,color .2s}
+.faq-b span::before{content:"+";font-weight:900;font-size:22px;line-height:1;margin-top:-2px}
+.faq-b[aria-expanded=true] span{transform:rotate(45deg);background:var(--red);color:#fff;border-color:var(--red)}
+.faq-b:hover span{background:var(--rose-2)}
+.faq-b[aria-expanded=true]:hover span{background:var(--red-d)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-a>div{overflow:hidden;visibility:hidden;transition:visibility .3s}
+.faq-i.on .faq-a>div{visibility:visible}
+.faq-a p{margin:0 0 24px;color:var(--muted);font-size:17px;line-height:1.6;max-width:62ch}
+.faq-i.on .faq-a{grid-template-rows:1fr}
+
+/* footer */
+.foot{background:var(--ink);color:#BFB0B0;font-size:14px;line-height:1.6}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:28px;padding-block:56px 40px}
+.foot b{color:#fff;display:block;margin-bottom:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff}
+.foot .logo{color:#fff;font-size:28px;margin-bottom:10px}
+.foot-end{border-top:1px solid var(--line);padding-block:18px 110px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+
+/* floating */
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px;min-height:58px;padding:0 24px;border-radius:999px;background:#25D366;color:#0B3B1F;text-decoration:none;font-weight:900;font-size:17px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .25s,opacity .25s}
+.fab:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.fab.hide{opacity:0;transform:translateY(24px);pointer-events:none}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drive{0%{transform:translateX(-480px)}100%{transform:translateX(calc(100vw + 40px))}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes scan{0%{top:10%}50%{top:86%}100%{top:10%}}
+@keyframes stamp{0%,40%{transform:rotate(-12deg) scale(1.6);opacity:0}55%,100%{transform:rotate(-12deg) scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes wind{0%{transform:translateX(0);opacity:.8}100%{transform:translateX(-18px);opacity:0}}
+@keyframes puff{0%{transform:translateX(0) scale(.7);opacity:.9}100%{transform:translateX(-22px) scale(1.3);opacity:0}}
+@keyframes blink{0%,92%,100%{opacity:1}94%,98%{opacity:.35}}
+.d-wheel{transform-box:fill-box;transform-origin:center;animation:spin .45s linear infinite}
+.d-bob{animation:bob .5s ease-in-out infinite}
+.d-wind{animation:wind .7s linear infinite}
+.d-puff{transform-box:fill-box;transform-origin:center;animation:puff 1s ease-out infinite}
+.neon{animation:blink 6s linear infinite}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rider{left:50%;transform:translateX(-50%)}
+}
+
+@media (max-width:1060px){
+  .nav{display:none}
+  .cats,.tags{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero-grid,.steps-grid,.pop-grid,.care,.store-grid{grid-template-columns:1fr}
+  .badge{right:-8px;top:-54px;width:96px;height:96px}
+  .badge .core span{width:40px;height:40px}
+  .steps{grid-template-columns:1fr}
+  .step{flex-direction:row;align-items:center;gap:16px;padding:16px 18px}
+  .step .n{font-size:56px;margin:0;min-width:34px}
+  .step div{display:flex;flex-direction:column;gap:2px}
+  .rx{max-width:280px}
+  .pop-num{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+}
+@media (max-width:600px){
+  .top .wrap{min-height:64px;gap:12px}
+  .logo{font-size:26px}.logo i{width:36px;height:36px;font-size:14px}
+  .open{display:none}
+  .open.fechado::before{background:#FFB4B8;box-shadow:none}
+.top-cta{min-height:42px;padding:0 14px;font-size:14px}
+  .h1{font-size:clamp(54px,16.5vw,72px)}
+  .hero .lead{font-size:17px}
+  .chip{font-size:14px;padding:7px 12px}
+  .rate b{font-size:24px}
+  .card{box-shadow:8px 8px 0 var(--ink);padding:10px}
+  .card-h b{font-size:26px}
+  .form .btn{font-size:16px;min-height:54px;padding:0 16px}
+  .aba{font-size:13px;padding:8px 4px}
+  .road{height:160px}
+  .rider svg{width:198px;height:auto}
+  .rider .pill{font-size:13px;margin-bottom:16px}
+  .h2{font-size:clamp(44px,13vw,58px)}
+  .cats{gap:12px}
+  .cat{padding:14px;min-height:156px;border-radius:20px}
+  .cat b{font-size:15px;letter-spacing:-.01em;margin-top:14px}
+  .cat span{font-size:13px}
+  .cat .go svg{display:none}
+  .tags{grid-template-columns:1fr 1fr;gap:12px}
+  .tag{padding:12px;gap:10px}
+  .tag .off{top:20px;right:18px;font-size:12px}
+  .tag .name{font-size:14px}
+  .price b{font-size:30px}
+  .tag .row{flex-direction:column;align-items:stretch}
+  .tag .btn{width:100%}
+  .ph{grid-template-columns:96px minmax(0,1fr);gap:16px}
+  .ph .pic{width:96px}
+  .serv li{flex-wrap:wrap}
+  .serv li span{margin-left:30px;width:100%;text-align:left}
+  .hours{font-size:16px;gap:8px 16px}
+  .foot-grid{grid-template-columns:1fr}
+  .fab{left:16px;right:16px;bottom:16px;justify-content:center}
+}
+@media (max-width:359px){.tags{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Ita Farma, início"><i>Rx</i>ITA FARMA</a>
+    <nav class="nav" aria-label="Seções"><a href="#pedido">Fazer pedido</a><a href="#catalogo">Produtos</a><a href="#ofertas">Ofertas</a><a href="#popular">Farmácia Popular</a><a href="#loja">Loja</a></nav>
+    <div class="top-r">
+      <span class="open" id="aberto">Aberto até 20h</span>
+      <a class="btn btn-white top-cta" href="tel:+551127026590"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>(11) 2702-6590</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <h1 class="display h1"><span class="word"><b id="palavra">Remédio</b></span><span>em casa sem</span><span>sair do sofá.</span></h1>
+      <p class="lead">Fotografou a receita, o farmacêutico confere e o motoboy da loja entrega no Grimaldi, Teotônio Vilela, Sapopemba e arredores.</p>
+      <div class="chips">
+        <span class="rate"><b>4,9</b><span><em aria-label="5 estrelas">★★★★★</em>371+ avaliações no Google</span></span>
+        <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Até 6x sem juros</span>
+        <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Farmácia Popular</span>
+      </div>
+    </div>
+
+    <div class="order" id="pedido">
+      <div class="card">
+        <div class="card-h"><b>Pedido rápido</b></div>
+        <div class="tabs" role="tablist" aria-label="Tipo de pedido">
+          <button type="button" role="tab" aria-controls="painel-pedido" class="aba" data-m="receita" aria-selected="true">Tenho receita</button><button type="button" role="tab" aria-controls="painel-pedido" class="aba" data-m="lista" aria-selected="false">Tenho uma lista</button><button type="button" role="tab" aria-controls="painel-pedido" class="aba" data-m="popular" aria-selected="false">Farmácia Popular</button>
+        </div>
+        <div class="form" role="tabpanel" id="painel-pedido" aria-label="Dados do pedido">
+          <label><span id="rotulo">Seu nome e bairro</span><textarea id="texto" rows="2" maxlength="300" placeholder="Ex.: Ana, Jardim Grimaldi"></textarea></label>
+          <div class="bubble"><small>Mensagem que vai para o WhatsApp</small><span id="previa">Olá! Quero fazer um pedido com receita. Vou mandar a foto aqui.</span></div>
+          <a id="link" class="btn btn-red" href="https://wa.me/5511987656046?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20com%20receita.%20Vou%20mandar%20a%20foto%20aqui."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.2-4.5A9 9 0 1121 12z"/></svg>Continuar no WhatsApp</a>
+          <p class="note" id="rodape">Depois de abrir o WhatsApp, anexe a foto da receita.</p>
+        </div>
+      </div>
+      <div class="badge" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 200 200"><defs><path id="dc" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0"/></defs><circle cx="100" cy="100" r="98" fill="#1A1414"/><text font-family="Archivo,sans-serif" font-weight="800" font-size="16" letter-spacing="2" fill="#fff"><textPath href="#dc" textLength="470" lengthAdjust="spacing">ENTREGA RÁPIDA • 6X SEM JUROS • 7 DIAS •</textPath></text></svg>
+        <span class="core"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7h-4M15 10h3l2 4"/></svg></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="road" aria-hidden="true">
+    <div class="rider"><svg width="260" height="168" viewBox="0 -8 260 168" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g class="d-wind" stroke="#fff" stroke-width="4" opacity=".7"><path d="M4 58h20"/><path d="M0 74h26"/><path d="M10 90h14"/></g>
+  <g class="d-puff" fill="#fff"><circle cx="34" cy="122" r="5" opacity=".5"/><circle cx="22" cy="116" r="7" opacity=".3"/><circle cx="8" cy="110" r="9" opacity=".15"/></g>
+  <ellipse cx="136" cy="153" rx="96" ry="5" fill="#000" opacity=".22"/>
+  <path d="M234 46L198 60l2 10 36 4z" fill="#FFF3B0" opacity=".35" stroke="none"/>
+
+  <g class="d-bob">
+    <!-- baú -->
+    <rect x="30" y="86" width="44" height="6" rx="2" fill="#1A1414"/>
+    <rect x="24" y="36" width="54" height="50" rx="10" fill="#fff" stroke="#1A1414" stroke-width="3.5"/>
+    <path d="M24 50h54" stroke="#1A1414" stroke-width="3"/>
+    <rect x="30" y="40" width="12" height="5" rx="2.5" fill="#E9E2E2" stroke="none"/>
+    <path d="M51 58v20M41 68h20" stroke="#D91823" stroke-width="7"/>
+    <!-- escapamento -->
+    <path d="M116 118L58 112c-8-1-12 2-12 6s4 7 12 7l58 1z" fill="#C9CDD3" stroke="#1A1414" stroke-width="3"/>
+    <path d="M62 115l38 3" stroke="#fff" stroke-width="2" opacity=".8"/>
+    <!-- balança traseira -->
+    <path d="M74 128L118 116" stroke="#1A1414" stroke-width="8"/>
+    <path d="M74 128L118 116" stroke="#3A3F48" stroke-width="4"/>
+    <!-- motor -->
+    <rect x="112" y="96" width="38" height="26" rx="7" fill="#4A4F5A" stroke="#1A1414" stroke-width="3"/>
+    <path d="M120 102v14M127 102v14M134 102v14" stroke="#2A2E35" stroke-width="2.5"/>
+    <circle cx="143" cy="113" r="5" fill="#C9CDD3" stroke="#1A1414" stroke-width="2.5"/>
+    <!-- quadro -->
+    <path d="M176 66L142 104" stroke="#1A1414" stroke-width="9"/>
+    <path d="M176 66L142 104" stroke="#2B2F36" stroke-width="4"/>
+    <!-- carenagem lateral e paralama traseiro -->
+    <path d="M46 106c4-16 18-24 34-24h54l12 12-10 12h-40c-4-8-10-12-18-12-12 0-24 4-32 12z" fill="#fff" stroke="#1A1414" stroke-width="3.5"/>
+    <path d="M66 94c8-4 40-6 70-4" stroke="#D91823" stroke-width="5"/>
+    <!-- banco -->
+    <path d="M78 82c2-8 8-11 18-11l36 2c7 1 10 4 11 9z" fill="#1A1414"/>
+    <!-- tanque -->
+    <path d="M136 82c2-14 12-22 26-22h10c6 0 9 5 7 11l-4 9-27 10z" fill="#D91823" stroke="#1A1414" stroke-width="3.5"/>
+    <path d="M144 76c6-8 16-11 30-9" stroke="#fff" stroke-width="4"/>
+    <!-- garfo -->
+    <path d="M182 54l18 74" stroke="#1A1414" stroke-width="8"/>
+    <path d="M182 54l18 74" stroke="#C9CDD3" stroke-width="3.5"/>
+    <!-- paralama dianteiro -->
+    <path d="M180 108c8-8 26-8 34 2" stroke="#1A1414" stroke-width="9"/>
+    <path d="M180 108c8-8 26-8 34 2" stroke="#fff" stroke-width="4.5"/>
+    <!-- farol -->
+    <path d="M186 54c6-6 14-4 15 3 1 6-4 11-10 10" fill="#1A1414"/>
+    <circle cx="194" cy="61" r="5.5" fill="#FFD34D" stroke="#1A1414" stroke-width="2.5"/>
+    <!-- guidão e retrovisor -->
+    <path d="M182 54l-8-10" stroke="#1A1414" stroke-width="4"/>
+    <path d="M178 48l2-14" stroke="#1A1414" stroke-width="2.5"/>
+    <ellipse cx="181" cy="31" rx="5" ry="3.5" fill="#C9CDD3" stroke="#1A1414" stroke-width="2.5"/>
+
+    <!-- piloto: perna -->
+    <path d="M110 76l36 2 4 24" stroke="#1A1414" stroke-width="17"/>
+    <path d="M110 76l36 2 4 24" stroke="#2B3A47" stroke-width="11"/>
+    <path d="M142 100h14c4 0 6 3 6 6v3h-22z" fill="#1A1414"/>
+    <!-- tronco -->
+    <path d="M98 80c-2-18 4-34 18-42 8-4 18-2 22 6 3 6 2 12-2 18l-10 18z" fill="#2B3A47" stroke="#1A1414" stroke-width="3.5"/>
+    <path d="M104 66l26-4" stroke="#FFD34D" stroke-width="4"/>
+    <path d="M110 46l18 12" stroke="#FFD34D" stroke-width="4"/>
+    <!-- braço -->
+    <path d="M130 46l16 14 26-8" stroke="#1A1414" stroke-width="14"/>
+    <path d="M130 46l16 14 26-8" stroke="#2B3A47" stroke-width="8"/>
+    <circle cx="174" cy="51" r="5.5" fill="#1A1414"/>
+    <!-- capacete -->
+    <path d="M126 36l2-6" stroke="#1A1414" stroke-width="8"/>
+    <circle cx="132" cy="22" r="15" fill="#fff" stroke="#1A1414" stroke-width="3.5"/>
+    <path d="M118 20c4-8 12-11 20-10" stroke="#D91823" stroke-width="5"/>
+    <path d="M133 15c6-2 13 0 14 6 1 5-1 8-4 8h-10c-3 0-4-2-4-5v-5c0-2 2-4 4-4z" fill="#22303C" stroke="#1A1414" stroke-width="2.5"/>
+    <path d="M136 18c3-1 6-1 8 1" stroke="#8FB7D6" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(74 128)"><circle r="22" fill="#1A1414"/><circle r="15" fill="#D8DBE0" stroke="#1A1414" stroke-width="2.5"/><g class="d-wheel" stroke="#7D838D" stroke-width="3.5"><path d="M0-12v8M11.4-3.7l-7.6 2.5M7-9.7l-4.7 6.5M-7-9.7l4.7 6.5M-11.4-3.7l7.6 2.5M0 12v-8M11.4 3.7l-7.6-2.5M-11.4 3.7l7.6-2.5"/></g><circle r="4.5" fill="#D91823" stroke="#1A1414" stroke-width="2"/><path d="M-16-12a20 20 0 0 1 10-6" stroke="#4A4F5A" stroke-width="2.5"/></g>
+  <g transform="translate(200 128)"><circle r="22" fill="#1A1414"/><circle r="15" fill="#D8DBE0" stroke="#1A1414" stroke-width="2.5"/><g class="d-wheel" stroke="#7D838D" stroke-width="3.5"><path d="M0-12v8M11.4-3.7l-7.6 2.5M7-9.7l-4.7 6.5M-7-9.7l4.7 6.5M-11.4-3.7l7.6 2.5M0 12v-8M11.4 3.7l-7.6-2.5M-11.4 3.7l7.6-2.5"/></g><circle r="4.5" fill="#D91823" stroke="#1A1414" stroke-width="2"/><path d="M-16-12a20 20 0 0 1 10-6" stroke="#4A4F5A" stroke-width="2.5"/></g>
+</svg><span class="pill">Seu pedido está a caminho</span></div>
+  </div>
+</section>
+
+<div class="ticker"><span class="sr">Bairros atendidos: Jardim Grimaldi, Teotônio Vilela, Vila Portuguesa, Sapopemba e São Mateus.</span>
+  <div class="ticker-in" aria-hidden="true">
+    <span>Jardim Grimaldi</span><i>✚</i><span>Teotônio Vilela</span><i>✚</i><span>Vila Portuguesa</span><i>✚</i><span>Sapopemba</span><i>✚</i><span>São Mateus</span><i>✚</i>
+    <span>Jardim Grimaldi</span><i>✚</i><span>Teotônio Vilela</span><i>✚</i><span>Vila Portuguesa</span><i>✚</i><span>Sapopemba</span><i>✚</i><span>São Mateus</span><i>✚</i>
+  </div>
+</div>
+
+<section class="white sec">
+  <div class="wrap steps-grid">
+    <div class="rx" role="img" aria-label="Receita sendo conferida pelo farmacêutico">
+      <div class="rx-paper">
+        <header><b>RECEITUÁRIO</b><span>Rx</span></header>
+        <div class="rx-lines" aria-hidden="true">
+          <div class="ln" style="width:70%"></div><div class="ln" style="width:48%"></div>
+          <div class="rx-item"><div class="ln d" style="width:64%"></div></div><div class="ln" style="width:76%;margin-left:20px;background:#F5EFEF"></div>
+          <div class="rx-item"><div class="ln d" style="width:52%"></div></div><div class="ln" style="width:68%;margin-left:20px;background:#F5EFEF"></div>
+          <div class="ln" style="width:40%;margin-top:26px;margin-left:auto;height:2px;background:#1A1414"></div>
+        </div>
+        <div class="scan"></div>
+        <div class="stamp">CONFERIDO<small>pelo farmacêutico</small></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <h2 class="display h2">Pedido em três toques</h2>
+      <ol class="steps">
+        <li class="step"><span class="n">1</span><div><b>Manda a foto</b><span>Da receita, da lista ou da embalagem.</span></div></li>
+        <li class="step"><span class="n">2</span><div><b>Aprova o valor</b><span>O farmacêutico confere e manda o preço.</span></div></li>
+        <li class="step hot"><span class="n">3</span><div><b>Recebe em casa</b><span>Paga na porta: Pix, cartão ou dinheiro.</span></div></li>
+      </ol>
+      <p class="legal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D91823" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Remédio controlado: a receita original é recolhida na entrega, como manda a lei.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rose sec" id="catalogo">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display h2">Peça o que precisar</h2><p>Toque na categoria e peça pelo WhatsApp. O preço é confirmado antes.</p></div>
+    <div class="cats">
+      <a class="cat" href="https://wa.me/5511987656046?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20medicamentos%20e%20gen%C3%A9ricos."><span class="ic" style="background:#FFE1E3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D91823" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-30 12 12.5)"/><path d="M10 7.5l4 7"/></svg></span><b>Medicamentos e genéricos</b><span class="go"><span>Menor preço em genéricos</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cat" href="https://wa.me/5511987656046?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20dermocosm%C3%A9ticos."><span class="ic" style="background:#FDE6D6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2571A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4H9zM8 7h8l1 14H7z"/></svg></span><b>Dermocosméticos</b><span class="go"><span>La Roche-Posay, CeraVe, Darrow</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cat" href="https://wa.me/5511987656046?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20protetor%20solar."><span class="ic" style="background:#FFF2C2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A6B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><b>Protetor solar</b><span class="go"><span>Anthelios, Actine</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cat" href="https://wa.me/5511987656046?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20mam%C3%A3e%20e%20beb%C3%AA."><span class="ic" style="background:#E0ECFB"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F62A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M10 9h.01M14 9h.01M10.5 11.5c.8.6 2.2.6 3 0M7 21c1-3 3-4.5 5-4.5s4 1.5 5 4.5"/></svg></span><b>Mamãe e bebê</b><span class="go"><span>Pampers, Huggies, Aptamil, Nan</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cat" href="https://wa.me/5511987656046?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20vitaminas."><span class="ic" style="background:#FFE8CC"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B35C00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="14" rx="2"/><path d="M8 3h8v4H8zM10 13h4M12 11v4"/></svg></span><b>Vitaminas</b><span class="go"><span>Redoxon, Lavitan A-Z</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cat" href="https://wa.me/5511987656046?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20higiene."><span class="ic" style="background:#DDF2E4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V8l4-5h4l4 5v13z"/><path d="M6 12h12"/></svg></span><b>Higiene</b><span class="go"><span>Colgate, Rexona Clinical</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cat" href="https://wa.me/5511987656046?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20curativos%20e%20term%C3%B4metros."><span class="ic" style="background:#ECE4F6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6A44A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(45 12 12)"/><path d="M10 10l4 4"/></svg></span><b>Curativos e termômetros</b><span class="go"><span>Primeiros socorros em casa</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cat hot" href="#popular"><span class="ic" style="background:rgba(255,255,255,.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Farmácia Popular</b><span class="go"><span>Remédios do programa de graça</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="white sec" id="ofertas">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display h2">Ofertas da semana</h2><p id="of-validade">Enquanto durar o estoque.</p></div>
+    <div class="tags" id="tags" aria-live="polite"></div>
+    <div class="of-vazio" id="of-vazio" hidden><b>As ofertas desta semana estão chegando.</b><span>Pergunte no WhatsApp o que está com preço especial hoje.</span><a class="btn btn-red" data-ev="whatsapp" href="https://wa.me/5511987656046?text=Ol%C3%A1!%20Quais%20s%C3%A3o%20as%20ofertas%20da%20semana%3F">Ver ofertas no WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="dark sec" id="popular">
+  <div class="wrap pop-grid">
+    <div class="pop-num"><div class="big">R$&nbsp;0</div><span class="big-sub">Remédio do programa sai de graça</span></div>
+    <div class="pop-txt">
+      <h2 class="display">Aqui tem Farmácia Popular</h2>
+      <p>Programa do Governo Federal: os remédios e insumos do programa, para pressão, diabetes, asma, osteoporose e mais, saem de graça. Para retirar, traga:</p>
+      <ul class="needs">
+        <li><i>✚</i><span><b>Receita válida</b>, com o nome do paciente</span></li>
+        <li><i>✚</i><span><b>Documento com foto</b></span></li>
+        <li><i>✚</i><span><b>CPF</b> do paciente</span></li>
+      </ul>
+      <a class="btn btn-red" href="https://wa.me/5511987656046?text=Ol%C3%A1!%20Meu%20rem%C3%A9dio%20entra%20no%20Farm%C3%A1cia%20Popular%3F">Ver se meu remédio entra</a>
+    </div>
+  </div>
+</section>
+
+<section class="rose sec" id="farmaceutico">
+  <div class="wrap care">
+    <div class="box ph">
+      <div class="pic" data-picture-slot><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#D91823" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.4 4.4-6.5 8-6.5s6.8 2.1 8 6.5"/><path d="M12 16.5v3M10.5 18h3"/></svg></div>
+      <div class="who"><span class="eyebrow">Farmacêutico responsável</span><b id="farm-nome">Farmacêutico na loja</b><span class="small" id="farm-crf" hidden></span><p>Tira dúvidas sobre remédios, genéricos e interações, no balcão ou pelo WhatsApp.</p></div>
+    </div>
+    <div class="box serv">
+      <h2 class="display">Cuidado no balcão</h2>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><b>Aferição de pressão</b><span>sem agendar</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg><b>Teste de glicemia</b><span>em minutos</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M15 5l4 4M17 7L8 16l-3 1 1-3 9-9M5 19l-3 3"/></svg><b>Aplicação de injeções</b><span>com o farmacêutico</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="night sec" id="loja">
+  <div class="wrap store-grid">
+    <div class="store-txt">
+      <h2 class="display h2">Prefere vir buscar?</h2>
+      <p>Av. Sapopemba, 9378, Jardim Grimaldi, São Paulo – SP, 03988-000. Perto do comércio do Grimaldi e do Teotônio Vilela. Loja climatizada, com acessibilidade e mais de 10 mil itens.</p>
+      <dl class="hours"><dt>Segunda a sábado</dt><dd data-d="1-6">8h às 20h</dd><dt>Domingo</dt><dd data-d="0">8h às 13h</dd><dt>Feriados</dt><dd>Consulte no WhatsApp</dd></dl>
+      <div class="acts"><a class="btn btn-white" href="https://maps.google.com/?q=Av.+Sapopemba,+9378,+S%C3%A3o+Paulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Como chegar</a><a class="btn btn-ghost" href="tel:+551127026590">(11) 2702-6590</a></div>
+    </div>
+    <div class="front" role="img" aria-label="Fachada da Ita Farma à noite, com letreiro luminoso">
+      <svg viewBox="0 0 480 360" style="width:100%;height:100%" aria-hidden="true">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F1418"/><stop offset="1" stop-color="#2A1A1E"/></linearGradient>
+          <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D6"/><stop offset="1" stop-color="#FFD9A8"/></linearGradient>
+          <pattern id="aw" width="36" height="40" patternUnits="userSpaceOnUse"><rect width="18" height="40" fill="#D91823"/><rect x="18" width="18" height="40" fill="#F4ECEC"/></pattern>
+        </defs>
+        <rect width="480" height="360" fill="url(#sky)"/>
+        <circle cx="404" cy="40" r="14" fill="#FFF1C9" opacity=".9"/>
+        <rect x="40" y="60" width="400" height="260" fill="#2B2124" stroke="#3D2F33" stroke-width="3"/>
+        <g class="neon" filter="url(#glow)"><rect x="96" y="76" width="288" height="62" rx="14" fill="none" stroke="#FF4B55" stroke-width="4"/><text x="240" y="122" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="40" fill="#FFE3E5" style="font-stretch:70%">ITA FARMA</text></g>
+        <g filter="url(#glow)" transform="translate(404 107)"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="none" stroke="#7CF2A9" stroke-width="3.5"/><path d="M0-9v18M-9 0h18" stroke="#7CF2A9" stroke-width="5" stroke-linecap="round"/></g>
+        <path d="M40 156h400l-14 34H54z" fill="url(#aw)" stroke="#1A1414" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M54 190q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0z" fill="#D91823" stroke="#1A1414" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="70" y="214" width="120" height="96" rx="4" fill="url(#win)" stroke="#1A1414" stroke-width="3"/>
+        <path d="M70 262h120M130 214v96" stroke="#1A1414" stroke-width="2" opacity=".25"/>
+        <g opacity=".75"><rect x="84" y="240" width="16" height="22" rx="3" fill="#D91823"/><rect x="104" y="246" width="12" height="16" rx="3" fill="#2F62A8"/><rect x="142" y="242" width="18" height="20" rx="3" fill="#1B8A4B"/><rect x="164" y="248" width="12" height="14" rx="3" fill="#FFB020"/><rect x="86" y="284" width="14" height="18" rx="3" fill="#6A44A0"/><rect x="148" y="286" width="20" height="16" rx="3" fill="#D91823"/></g>
+        <rect x="210" y="208" width="64" height="102" rx="4" fill="#FFE8C2" stroke="#1A1414" stroke-width="3"/>
+        <path d="M242 208v102" stroke="#1A1414" stroke-width="2.5"/>
+        <rect x="216" y="216" width="52" height="16" rx="3" fill="#1B8A4B"/><text x="242" y="228" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="11" fill="#fff">ABERTO</text>
+        <rect x="294" y="214" width="120" height="96" rx="4" fill="url(#win)" stroke="#1A1414" stroke-width="3"/>
+        <path d="M294 262h120M354 214v96" stroke="#1A1414" stroke-width="2" opacity=".25"/>
+        <g opacity=".75"><rect x="306" y="240" width="18" height="22" rx="3" fill="#FFB020"/><rect x="330" y="244" width="14" height="18" rx="3" fill="#D91823"/><rect x="364" y="240" width="16" height="22" rx="3" fill="#2F62A8"/><rect x="386" y="246" width="14" height="16" rx="3" fill="#1B8A4B"/><rect x="312" y="284" width="22" height="18" rx="3" fill="#D91823"/><rect x="376" y="286" width="16" height="16" rx="3" fill="#6A44A0"/></g>
+        <rect x="0" y="310" width="480" height="50" fill="#1A1215"/>
+        <path d="M0 312h480" stroke="#3D2F33" stroke-width="3"/>
+        <path d="M206 312l-30 48h132l-30-48z" fill="#FFD9A8" opacity=".08"/>
+        <path d="M20 340h40M110 340h40M200 340h40M290 340h40M380 340h40" stroke="#4A3A3F" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="white sec">
+  <div class="wrap faq-wrap">
+    <h2 class="display h2" style="margin-bottom:28px">Dúvidas</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><span class="logo"><i>Rx</i>ITA FARMA</span><span>Av. Sapopemba, 9378<br>Jardim Grimaldi · São Paulo – SP</span></div>
+    <div><b>Atendimento</b><a href="https://wa.me/5511987656046">WhatsApp (11) 98765-6046</a><br><a href="tel:+551127026590">Loja (11) 2702-6590</a></div>
+    <div><b>Horário</b>Seg. a sáb. 8h às 20h<br>Domingo 8h às 13h</div>
+    <div id="empresa" hidden><b>Dados da empresa</b><span id="empresa-l"></span></div>
+  </div>
+  <div class="wrap foot-end"><span>© Drogaria Ita Farma</span><span>Em caso de dúvida, procure orientação do farmacêutico.</span></div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/5511987656046"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.2-4.5A9 9 0 1121 12z"/></svg>Pedir agora</a>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const M={receita:{rotulo:"Seu nome e bairro",dica:"Ex.: Ana, Jardim Grimaldi",base:"Olá! Quero fazer um pedido com receita. Vou mandar a foto aqui.",rodape:"Depois de abrir o WhatsApp, anexe a foto da receita."},
+lista:{rotulo:"O que você precisa",dica:"Ex.: protetor 50, fralda G, vitamina C",base:"Olá! Quero fazer um pedido:",rodape:"O farmacêutico responde com o valor antes de você confirmar."},
+popular:{rotulo:"Nome do remédio (se souber)",dica:"Ex.: losartana",base:"Olá! Quero saber se meu remédio entra no Farmácia Popular.",rodape:"Leve receita, documento com foto e CPF."}};
+let modo="receita";
+const monta=()=>{const m=M[modo],t=$("texto").value.trim();const msg=m.base+(t?(modo==="receita"?" Sou "+t+".":" "+t):"");$("previa").textContent=msg;$("link").href="https://wa.me/5511987656046?text="+encodeURIComponent(msg)};
+document.querySelectorAll(".aba").forEach(b=>b.addEventListener("click",()=>{modo=b.dataset.m;document.querySelectorAll(".aba").forEach(x=>x.setAttribute("aria-selected",x===b));const m=M[modo];$("rotulo").textContent=m.rotulo;$("texto").placeholder=m.dica;$("texto").value="";$("rodape").textContent=m.rodape;monta()}));
+$("texto").addEventListener("input",monta);
+
+const P=["Remédio","Fralda","Protetor","Vitamina","Leite infantil"];let i=0,t=null;const mq=matchMedia("(prefers-reduced-motion: reduce)");
+const liga=()=>{clearInterval(t);if(mq.matches)return;t=setInterval(()=>{const w=$("palavra");w.classList.add("out");setTimeout(()=>{i=(i+1)%P.length;w.textContent=P[i];w.classList.remove("out")},250)},2400)};liga();mq.addEventListener&&mq.addEventListener("change",liga);
+
+const F=[["Entregam no meu bairro?","Jardim Grimaldi, Vila Portuguesa, Teotônio Vilela, Sapopemba e arredores. Mande o endereço no WhatsApp e a gente confirma o prazo."],["Dá para pedir remédio controlado?","Dá. O farmacêutico confere a foto da receita e a via original é recolhida na entrega, como manda a lei."],["Como funciona o Farmácia Popular?","Receita válida, documento com foto e CPF. Todos os remédios e insumos do programa saem de graça."],["Como eu pago?","Pix, débito, crédito em até 6x sem juros ou dinheiro, também na entrega. Avise se precisar de troco."]];
+const faq=$("faq");
+F.forEach(([p,r],k)=>{const d=document.createElement("div");d.className="faq-i"+(k===0?" on":"");const id="faq-"+k;
+d.innerHTML='<button class="faq-b" type="button" aria-controls="'+id+'"><b></b><span aria-hidden="true"></span></button><div class="faq-a" id="'+id+'"><div><p></p></div></div>';
+const b=d.querySelector("button");b.querySelector("b").textContent=p;d.querySelector("p").textContent=r;b.setAttribute("aria-expanded",k===0);
+b.addEventListener("click",()=>{const abre=!d.classList.contains("on");faq.querySelectorAll(".faq-i").forEach(x=>{x.classList.remove("on");x.querySelector("button").setAttribute("aria-expanded","false")});if(abre){d.classList.add("on");b.setAttribute("aria-expanded","true")}});faq.append(d)});
+
+const top=$("topo");const onScroll=()=>top.classList.toggle("scrolled",scrollY>8);addEventListener("scroll",onScroll,{passive:true});onScroll();
+if("IntersectionObserver" in window){const fab=$("fab");const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));fab.classList.toggle("hide",vis.size>0)},{threshold:.15});io.observe($("pedido"));io.observe(document.querySelector(".foot"))}
+
+try{const pt=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(pt.weekday),h=+pt.hour+(+pt.minute)/60,md=pt.month+"-"+pt.day;
+const FER=["01-01","04-21","05-01","09-07","10-12","11-02","11-15","11-20","12-25"];const el=$("aberto");
+if(FER.includes(md)){el.textContent="Feriado · confira no WhatsApp";el.classList.add("fechado")}
+else{const fim=d===0?13:20,ab=h>=8&&h<fim;el.textContent=ab?"Aberto até "+fim+"h":(h<8?"Abre hoje às 8h":"Fechado · abre amanhã às 8h");if(!ab)el.classList.add("fechado")}
+document.querySelectorAll(".hours dd[data-d]").forEach(x=>{if(x.dataset.d==="0"?d===0:d!==0)x.classList.add("today")})}catch(e){}
+
+/* ===== Dados da loja: preencha aqui ===== */
+const LOJA={cnpj:"",afe:"",farmaceutico:"",crf:""};
+const SERV="https://servidor-drmalcolm.oveelhafps.workers.dev";
+if(LOJA.farmaceutico){$("farm-nome").textContent=LOJA.farmaceutico}
+if(LOJA.crf){$("farm-crf").textContent="CRF-SP "+LOJA.crf;$("farm-crf").hidden=false}
+{const L=[];if(LOJA.cnpj)L.push("CNPJ "+LOJA.cnpj);if(LOJA.afe)L.push("AFE Anvisa "+LOJA.afe);if(LOJA.farmaceutico)L.push("Farm. resp.: "+LOJA.farmaceutico+(LOJA.crf?", CRF-SP "+LOJA.crf:""));
+ if(L.length){const e=$("empresa-l");L.forEach((t,k)=>{if(k)e.append(document.createElement("br"));e.append(t)});$("empresa").hidden=false}}
+
+/* ===== contagem de cliques (só o tipo, nada da pessoa) ===== */
+const ev=t=>{try{navigator.sendBeacon(SERV+"/farmacia/evento",JSON.stringify({tipo:t}))}catch(e){}};
+document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;
+ if(a.dataset.ev)return ev(a.dataset.ev);
+ const h=a.getAttribute("href")||"";
+ if(a.id==="link")return ev(modo==="receita"?"receita":"whatsapp");
+ if(h.startsWith("https://wa.me/"))ev("whatsapp");else if(h.startsWith("tel:"))ev("ligacao");else if(h.includes("maps.google"))ev("rota")});
+
+/* ===== ofertas da semana, vindas do painel ===== */
+const ICO=['<rect x="16" y="22" width="32" height="34" rx="5" fill="#FFE1E3" stroke="#1A1414" stroke-width="3"/><rect x="20" y="10" width="24" height="12" rx="3" fill="#fff" stroke="#1A1414" stroke-width="3"/><path d="M32 32v14M25 39h14" stroke="#D91823" stroke-width="4" stroke-linecap="round"/>','<path d="M24 6h16v10H24z" fill="#fff" stroke="#1A1414" stroke-width="3" stroke-linejoin="round"/><path d="M20 16h24l3 42H17z" fill="#FFF2C2" stroke="#1A1414" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="36" r="7" fill="#FFB020" stroke="#1A1414" stroke-width="2.5"/>','<rect x="20" y="16" width="24" height="42" rx="6" fill="#DDF2E4" stroke="#1A1414" stroke-width="3"/><rect x="24" y="6" width="16" height="10" rx="3" fill="#fff" stroke="#1A1414" stroke-width="3"/><path d="M20 30h24M20 44h24" stroke="#1E7A44" stroke-width="3"/>'];
+const brl=v=>Number(v).toFixed(2).replace(".",",");
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function mostra(L,val){const box=$("tags");box.textContent="";
+ if(val){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(val);$("of-validade").textContent="Válidas até "+(m?m[3]+"/"+m[2]:val)+" ou enquanto durar o estoque."}
+ if(!L.length){$("of-vazio").hidden=false;box.hidden=true;return}
+ L.forEach((o,k)=>{const a=el("article","tag");a.append(el("span","hole"));
+  if(o.de>o.preco&&o.preco>0){a.append(el("span","off","-"+Math.round((1-o.preco/o.de)*100)+"%"))}
+  const sh=el("div","shot");
+  if(o.foto&&/^[a-z0-9]{6,20}$/.test(o.id)){const i=new Image();i.src=SERV+"/farmacia/oferta-foto?id="+o.id;i.alt=o.nome;i.loading="lazy";i.decoding="async";sh.append(i)}
+  else sh.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true">'+ICO[k%3]+'</svg>';
+  a.append(sh,el("span","name",o.nome));if(o.detalhe)a.append(el("span","det",o.detalhe));
+  const row=el("div","row"),pr=el("div","price");
+  if(o.de>o.preco)pr.append(el("s",null,"de R$ "+brl(o.de)));
+  const b=el("b");b.append(el("small",null,"R$"),document.createTextNode(brl(o.preco)));pr.append(b);
+  const q=el("a","btn quero","Quero");q.dataset.ev="oferta";q.href="https://wa.me/5511987656046?text="+encodeURIComponent("Olá! Quero a oferta: "+o.nome+" por R$ "+brl(o.preco)+".");q.setAttribute("aria-label","Quero "+o.nome);
+  row.append(pr,q);a.append(row);box.append(a)})}
+fetch(SERV+"/farmacia/ofertas").then(r=>r.ok?r.json():Promise.reject()).then(d=>mostra(Array.isArray(d.ofertas)?d.ofertas:[],d.validade||"")).catch(()=>mostra([],""));
+
+}
+</script>
+</body>
+</html>

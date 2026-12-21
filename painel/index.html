@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://servidor-drmalcolm.oveelhafps.workers.dev; connect-src https://servidor-drmalcolm.oveelhafps.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Painel · Drogaria Ita Farma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D91823;--red2:#A81019;--ink:#1F1B1B;--mut:#6B6060;--line:#ECE4E4;--bg:#F7F4F4;--ok:#157347;--warn:#B45309;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:15px}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--red2)}
+.hide{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.tab:focus-visible{outline:3px solid #F3A6AB;outline-offset:2px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,textarea,select{padding:11px 12px;border:1.5px solid #D9CFCF;border-radius:10px;background:#fff;font-weight:400;font-size:15px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+.mut{color:var(--mut)}
+.err{color:#B00020;font-size:14px;min-height:18px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+#login .card{width:100%;max-width:400px;display:grid;gap:14px;padding:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+/* app */
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.topin{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{border:0;background:none;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;color:var(--mut);min-height:44px}
+.tab[aria-selected=true]{background:#FCEDEE;color:var(--red2)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi span{font-size:13px;color:var(--mut);font-weight:600}.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}.kpi em{font-style:normal;font-size:13px;color:var(--mut)}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-weight:600;padding:8px 6px;font-size:13px}td{padding:10px 6px;border-top:1px solid var(--line)}td.n,th.n{text-align:right}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.bar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}.bar i{grid-column:1/-1;height:8px;border-radius:99px;background:#F3EAEA;position:relative;overflow:hidden}.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--red);border-radius:99px}
+.of{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.of .ph{width:96px;height:96px;border-radius:12px;background:#F3EEEE;display:grid;place-items:center;overflow:hidden;font-size:12px;color:var(--mut);text-align:center}
+.of .ph img{width:100%;height:100%;object-fit:contain;background:#fff}
+.of .f{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}.of .f{grid-template-columns:1fr 1fr}.of .f label:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<section id="login" aria-labelledby="lgT">
+  <div class="card">
+    <div class="logo"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>Ita Farma</div>
+    <h1 id="lgT" style="font-size:22px">Painel da farmácia</h1>
+    <form id="lgF" style="display:grid;gap:12px">
+      <label>E-mail<input id="lgE" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="lgS" type="password" autocomplete="current-password" required></label>
+      <button class="btn red" type="submit">Entrar</button>
+      <div class="err" id="lgErr" role="alert"></div>
+    </form>
+    <button class="btn sm" id="lgPrimeiro" type="button">Primeiro acesso</button>
+    <form id="prF" class="hide" style="display:grid;gap:12px">
+      <p class="mut" style="margin:0;font-size:14px">Use o código de instalação para criar o administrador do painel.</p>
+      <label>Código de instalação<input id="prC" autocomplete="off" required></label>
+      <label>Seu nome<input id="prN" autocomplete="name" required></label>
+      <label>E-mail<input id="prE" type="email" autocomplete="username" required></label>
+      <label>Senha (8 ou mais, letras e números)<input id="prS" type="password" autocomplete="new-password" required></label>
+      <button class="btn red" type="submit">Criar acesso</button>
+      <div class="err" id="prErr" role="alert"></div>
+    </form>
+  </div>
+</section>
+
+<div id="app" class="hide">
+  <header class="top"><div class="topin">
+    <div class="logo"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>Ita Farma</div>
+    <div class="tabs" role="tablist" aria-label="Seções do painel">
+      <button class="tab" role="tab" data-t="anuncios" aria-selected="true">Anúncios</button>
+      <button class="tab" role="tab" data-t="site" aria-selected="false">Cliques no site</button>
+      <button class="tab" role="tab" data-t="ofertas" aria-selected="false">Ofertas da semana</button>
+      <button class="tab" role="tab" data-t="equipe" aria-selected="false">Equipe</button>
+    </div>
+    <span style="margin-left:auto;font-size:14px" class="mut" id="eu"></span>
+    <button class="btn sm" id="sair" type="button">Sair</button>
+  </div></header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const SERVIDOR="https://servidor-drmalcolm.oveelhafps.workers.dev";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>"R$ "+(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl0=v=>"R$ "+Math.round(+v||0).toLocaleString("pt-BR");
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2800)};
+let SESS=null;try{SESS=JSON.parse(sessionStorage.getItem("farm_sess")||"null")}catch{}
+async function api(p,body){const r=await fetch(SERVIDOR+p,{method:"POST",headers:{"content-type":"application/json",...(SESS?{authorization:"Bearer "+SESS.token}:{})},body:JSON.stringify(body||{})});
+  const j=await r.json().catch(()=>({}));if(r.status===401&&SESS&&p!=="/farmacia/entrar"){sair(true);throw new Error("Sessão expirada. Entre de novo.")}
+  if(!r.ok)throw new Error(j.erro||("Erro "+r.status));return j}
+function sair(silencioso){if(SESS&&!silencioso)api("/farmacia/sair").catch(()=>{});SESS=null;try{sessionStorage.removeItem("farm_sess")}catch{};$("#app").classList.add("hide");$("#login").classList.remove("hide")}
+// bloqueio depois de 30 minutos sem uso
+let ultimoUso=Date.now();["click","keydown","pointermove","scroll"].forEach(e=>addEventListener(e,()=>ultimoUso=Date.now(),{passive:true}));
+setInterval(()=>{if(SESS&&Date.now()-ultimoUso>30*60e3){sair();toast("Saiu por segurança depois de 30 minutos sem uso")}},30e3);
+
+/* login */
+$("#lgPrimeiro").onclick=()=>{$("#prF").classList.toggle("hide");$("#lgF").classList.toggle("hide")};
+$("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";try{const r=await api("/farmacia/entrar",{email:$("#lgE").value,senha:$("#lgS").value});SESS=r;try{sessionStorage.setItem("farm_sess",JSON.stringify(r))}catch{};abrir()}catch(x){$("#lgErr").textContent=x.message}};
+$("#prF").onsubmit=async e=>{e.preventDefault();$("#prErr").textContent="";try{await api("/farmacia/setup",{token:$("#prC").value,nome:$("#prN").value,email:$("#prE").value,senha:$("#prS").value});$("#lgE").value=$("#prE").value;$("#lgS").value=$("#prS").value;$("#lgF").requestSubmit()}catch(x){$("#prErr").textContent=x.message}};
+$("#sair").onclick=()=>sair();
+const adm=()=>SESS&&SESS.me&&SESS.me.papel==="admin";
+let ABA="anuncios";
+$$(".tab").forEach(b=>b.onclick=()=>{ABA=b.dataset.t;$$(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));render()});
+function abrir(){$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#eu").textContent=SESS.me.nome+(adm()?" · administrador":"");$$('.tab[data-t="equipe"]').forEach(b=>b.classList.toggle("hide",!adm()));render()}
+function render(){({anuncios:rAds,site:rSite,ofertas:rOf,equipe:rEq})[ABA]()}
+
+/* ───── Anúncios ───── */
+let ADS=null,ADSP=30,ADSCHAVE="";
+const META0={metaContatos:50,metaCPA:26,verbaSemanal:300};
+const ADS_SCRIPT=chave=>`// Envia as métricas do Google Ads para o painel da Drogaria Ita Farma, uma vez por dia.
+// Onde colar: Google Ads > Ferramentas > Ações em massa > Scripts > botão + > Novo script.
+// Depois: Autorizar, Executar uma vez para testar e, em Frequência, escolher "Diariamente".
+// Só manda números de campanha (impressões, cliques, custo, conversões) e termos de pesquisa.
+var URL = "${SERVIDOR}/ads/receber";
+var CHAVE = "${chave}";
+
+function main() {
+  var dias = {}, it, r, k;
+  it = AdsApp.search("SELECT segments.date, campaign.name, metrics.impressions, metrics.clicks, metrics.cost_micros, metrics.conversions FROM campaign WHERE segments.date DURING LAST_30_DAYS");
+  while (it.hasNext()) {
+    r = it.next(); k = r.segments.date + "|" + r.campaign.name;
+    dias[k] = { data: r.segments.date, campanha: r.campaign.name, impr: +r.metrics.impressions || 0, cliques: +r.metrics.clicks || 0,
+      custo: (+r.metrics.costMicros || 0) / 1e6, conv: +r.metrics.conversions || 0, tipos: {} };
+  }
+  it = AdsApp.search("SELECT segments.date, campaign.name, segments.conversion_action_name, metrics.conversions FROM campaign WHERE segments.date DURING LAST_30_DAYS AND metrics.conversions > 0");
+  while (it.hasNext()) {
+    r = it.next(); k = r.segments.date + "|" + r.campaign.name;
+    if (dias[k]) { var n = r.segments.conversionActionName; dias[k].tipos[n] = (dias[k].tipos[n] || 0) + (+r.metrics.conversions || 0); }
+  }
+  var termos = {};
+  try {
+    it = AdsApp.search("SELECT search_term_view.search_term, metrics.clicks, metrics.cost_micros, metrics.conversions FROM search_term_view WHERE segments.date DURING LAST_30_DAYS AND metrics.clicks > 0");
+    while (it.hasNext()) {
+      r = it.next(); var t = r.searchTermView.searchTerm; termos[t] = termos[t] || { termo: t, cliques: 0, custo: 0, conv: 0 };
+      termos[t].cliques += +r.metrics.clicks || 0; termos[t].custo += (+r.metrics.costMicros || 0) / 1e6; termos[t].conv += +r.metrics.conversions || 0;
+    }
+  } catch (e) { Logger.log("Termos de pesquisa: " + e); }
+  var lista = Object.keys(termos).map(function (k) { return termos[k]; }).sort(function (a, b) { return b.cliques - a.cliques; }).slice(0, 50);
+  var conta = AdsApp.currentAccount();
+  var resp = UrlFetchApp.fetch(URL, { method: "post", contentType: "application/json", headers: { "x-ads-chave": CHAVE }, muteHttpExceptions: true,
+    payload: JSON.stringify({ conta: conta.getName(), moeda: conta.getCurrencyCode(), dias: Object.keys(dias).map(function (k) { return dias[k]; }), termos: lista }) });
+  Logger.log("Painel respondeu " + resp.getResponseCode() + ": " + resp.getContentText());
+}
+`;
+async function copiar(el){el.focus();el.select();let ok=false;try{ok=document.execCommand("copy")}catch{}if(!ok)try{await navigator.clipboard.writeText(el.value);ok=true}catch{}toast(ok?"Copiado":"Selecione o texto e aperte Ctrl+C")}
+async function rAds(){const M=$("#main");if(!ADS){M.innerHTML=`<div class="card mut">Carregando…</div>`;try{ADS=await api("/farmacia/ads")}catch(e){M.innerHTML=`<div class="card err">${esc(e.message)}</div>`;return}}
+  const meta={...META0,...(ADS.metas||{})},iso=d=>d.toISOString().slice(0,10),hoje=new Date(),de=new Date(hoje);de.setDate(de.getDate()-ADSP);const ini=iso(de);
+  const D=(ADS.dias||[]).filter(d=>d.data>ini),soma=k=>D.reduce((s,x)=>s+(+x[k]||0),0);
+  const custo=soma("custo"),cl=soma("cliques"),im=soma("impr"),cv=soma("conv"),cpc=cl?custo/cl:0,cpa=cv?custo/cv:0,ctr=im?100*cl/im:0;
+  const metaCv=Math.round(meta.metaContatos*ADSP/30.4),verba=meta.verbaSemanal*ADSP/7,tem=(ADS.dias||[]).length>0,cor=c=>c?"var(--ok)":"var(--warn)";
+  const porDia={};D.forEach(d=>{const x=porDia[d.data]||(porDia[d.data]={custo:0,conv:0});x.custo+=d.custo;x.conv+=d.conv});
+  const dias=[];for(let i=ADSP-1;i>=0;i--){const d=new Date(hoje);d.setDate(d.getDate()-i);const k=iso(d);dias.push({k,...(porDia[k]||{custo:0,conv:0})})}
+  const W=1000,H=200,bw=W/dias.length,mxC=Math.max(1,...dias.map(d=>d.custo)),mxV=Math.max(1,...dias.map(d=>d.conv)),passo=Math.ceil(dias.length/(innerWidth<600?4:8));
+  const camp={};D.forEach(d=>{const x=camp[d.campanha]||(camp[d.campanha]={custo:0,cl:0,cv:0});x.custo+=d.custo;x.cl+=d.cliques;x.cv+=d.conv});
+  const tipos={};D.forEach(d=>Object.entries(d.tipos||{}).forEach(([k,v])=>tipos[k]=(tipos[k]||0)+v));const TR=Object.entries(tipos).sort((a,b)=>b[1]-a[1]),mxT=Math.max(1,...TR.map(r=>r[1]));
+  const ult=ADS.ultimo?new Date(ADS.ultimo).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+  M.innerHTML=`<div class="chips">${[7,30,90].map(d=>`<button class="chip" aria-pressed="${ADSP===d}" data-p="${d}">${d} dias</button>`).join("")}${ult?`<span class="mut" style="margin-left:auto;font-size:13px">Atualizado em ${ult}${ADS.conta?" · "+esc(ADS.conta):""}</span>`:""}</div>
+  ${tem?`<div class="kpis">
+    <div class="card kpi"><span>Investido</span><b>${brl0(custo)}</b><em>de ${brl0(verba)} previstos no período</em></div>
+    <div class="card kpi"><span>Contatos</span><b style="color:${cor(cv>=metaCv)}">${Math.round(cv)}</b><em>meta ${metaCv} no período</em></div>
+    <div class="card kpi"><span>Custo por contato</span><b style="color:${cv?cor(cpa<=meta.metaCPA):"inherit"}">${cv?brl0(cpa):"—"}</b><em>meta até ${brl0(meta.metaCPA)}</em></div>
+    <div class="card kpi"><span>Cliques</span><b>${Math.round(cl)}</b><em>${brl(cpc)} por clique · ${ctr.toFixed(1).replace(".",",")}% de quem viu clicou</em></div></div>
+  <div class="card"><h3 style="font-size:17px">Investimento e contatos por dia</h3><div class="mut" style="font-size:13px;margin-top:4px"><span style="display:inline-block;width:10px;height:10px;background:var(--red);opacity:.35;border-radius:2px"></span> investido &nbsp; <span style="display:inline-block;width:14px;height:2px;background:var(--ok);vertical-align:middle"></span> contatos</div>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:200px;display:block;margin-top:10px" role="img" aria-label="Investimento e contatos por dia">${dias.map((d,i)=>{const h=(H-16)*d.custo/mxC;return`<rect x="${i*bw+bw*.15}" y="${H-h}" width="${bw*.7}" height="${Math.max(0,h)}" fill="#D91823" opacity=".35"><title>${d.k.slice(8)}/${d.k.slice(5,7)}: ${brl(d.custo)} · ${Math.round(d.conv)} contatos</title></rect>`}).join("")}<polyline fill="none" stroke="#157347" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="${dias.map((d,i)=>`${i*bw+bw/2},${H-(H-16)*d.conv/mxV}`).join(" ")}"/></svg>
+    <div class="mut" style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px">${dias.filter((d,i)=>i%passo===0).map(d=>`<span>${d.k.slice(8)}/${d.k.slice(5,7)}</span>`).join("")}</div></div>
+  <div class="row2"><div class="card" style="overflow-x:auto"><h3 style="font-size:17px;margin-bottom:6px">Por campanha</h3><table><thead><tr><th>Campanha</th><th class="n">Investido</th><th class="n">Cliques</th><th class="n">Contatos</th><th class="n">Custo/contato</th></tr></thead><tbody>${Object.entries(camp).sort((a,b)=>b[1].custo-a[1].custo).map(([n,x])=>`<tr><td>${esc(n)}</td><td class="n">${brl0(x.custo)}</td><td class="n">${Math.round(x.cl)}</td><td class="n">${Math.round(x.cv)}</td><td class="n" style="color:${x.cv?cor(x.custo/x.cv<=meta.metaCPA):"var(--warn)"}">${x.cv?brl0(x.custo/x.cv):"—"}</td></tr>`).join("")}</tbody></table></div>
+    <div class="card" style="display:grid;gap:12px;align-content:start"><h3 style="font-size:17px">Tipo de contato</h3>${TR.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><b>${Math.round(v)}</b><i style="--w:${100*v/mxT}%"></i></div>`).join("")||`<div class="mut">Sem contatos no período</div>`}</div></div>
+  <div class="card" style="overflow-x:auto"><h3 style="font-size:17px">O que as pessoas pesquisaram</h3><div class="mut" style="font-size:13px;margin:4px 0 6px">Últimos 30 dias. Muito clique e nenhum contato: candidato a palavra negativa.</div><table><thead><tr><th>Pesquisa</th><th class="n">Cliques</th><th class="n">Custo</th><th class="n">Contatos</th></tr></thead><tbody>${(ADS.termos||[]).slice(0,15).map(t=>`<tr><td>${esc(t.termo)}${t.cliques>=15&&!t.conv?` <span style="color:var(--warn);font-size:12px">· sem contato</span>`:""}</td><td class="n">${Math.round(t.cliques)}</td><td class="n">${brl0(t.custo)}</td><td class="n">${Math.round(t.conv)}</td></tr>`).join("")||`<tr><td colspan="4" class="mut">Sem termos ainda</td></tr>`}</tbody></table></div>`
+  :`<div class="card">Nenhum número do Google Ads chegou ainda.${adm()?" Siga os passos abaixo quando a conta de anúncios estiver criada.":" Peça ao administrador para ligar o Google Ads."}</div>`}
+  ${adm()?`<details class="card" ${!tem||ADSCHAVE?"open":""}><summary style="cursor:pointer;font-weight:700">${tem?"Ligação com o Google Ads e metas":"Como ligar o Google Ads a este painel"}</summary>
+    <div style="display:grid;gap:14px;margin-top:12px;line-height:1.6">
+      <ol style="margin:0;padding-left:20px"><li>Aperte <b>Gerar chave e script</b>. A chave aparece uma vez só, dentro do script.</li><li>No Google Ads: <b>Ferramentas → Ações em massa → Scripts</b>, botão <b>+</b>, cole o script.</li><li><b>Autorizar</b>, depois <b>Executar</b>. Os números aparecem aqui em seguida.</li><li>Em <b>Frequência</b>, escolha <b>Diariamente</b> (ou De hora em hora).</li></ol>
+      <div class="chips"><button class="btn sm red" id="adsK">${ADS.chave?"Gerar nova chave e script":"Gerar chave e script"}</button>${ADS.chave?`<span class="mut" style="font-size:13px">Já existe uma chave. Gerar outra desliga a antiga.</span>`:""}</div>
+      ${ADSCHAVE?`<label>Script para colar no Google Ads<textarea id="adsS" readonly style="height:180px;font-family:ui-monospace,monospace;font-size:12px">${esc(ADS_SCRIPT(ADSCHAVE))}</textarea></label><div><button class="btn sm" id="adsC">Copiar script</button></div>`:""}
+      <form id="metaF" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end"><label>Meta de contatos por mês<input id="m1" inputmode="numeric" value="${meta.metaContatos}"></label><label>Custo máximo por contato (R$)<input id="m2" inputmode="decimal" value="${meta.metaCPA}"></label><label>Verba por semana (R$)<input id="m3" inputmode="decimal" value="${meta.verbaSemanal}"></label><button class="btn sm" type="submit">Salvar metas</button></form>
+    </div></details>`:""}`;
+  $$("[data-p]").forEach(b=>b.onclick=()=>{ADSP=+b.dataset.p;rAds()});
+  const k=$("#adsK");if(k)k.onclick=async()=>{if(ADS.chave&&!confirm("Gerar uma chave nova? A antiga para de funcionar e o script no Google Ads precisa ser trocado."))return;try{ADSCHAVE=(await api("/farmacia/ads-chave")).chave;ADS.chave=true;rAds();toast("Script pronto para colar no Google Ads")}catch(e){toast(e.message)}};
+  const c=$("#adsC");if(c)c.onclick=()=>copiar($("#adsS"));
+  const f=$("#metaF");if(f)f.onsubmit=async e=>{e.preventDefault();try{const r=await api("/farmacia/metas",{metaContatos:$("#m1").value,metaCPA:$("#m2").value,verbaSemanal:$("#m3").value});ADS.metas=r.metas;toast("Metas salvas");rAds()}catch(x){toast(x.message)}}}
+
+/* ───── Cliques no site ───── */
+let SITEP=30;
+const EV={whatsapp:"WhatsApp",ligacao:"Ligação",rota:"Como chegar",receita:"Foto da receita",oferta:"Reserva de oferta"};
+async function rSite(){const M=$("#main");M.innerHTML=`<div class="card mut">Carregando…</div>`;let d;try{d=(await api("/farmacia/cliques",{dias:SITEP})).dias}catch(e){M.innerHTML=`<div class="card err">${esc(e.message)}</div>`;return}
+  const tot={};d.forEach(x=>Object.keys(EV).forEach(k=>tot[k]=(tot[k]||0)+(x[k]||0)));const total=Object.values(tot).reduce((a,b)=>a+b,0),mx=Math.max(1,...Object.values(tot));
+  const porDia=d.map(x=>Object.keys(EV).reduce((s,k)=>s+(x[k]||0),0)),mxD=Math.max(1,...porDia),passo=Math.ceil(d.length/(innerWidth<600?4:8));
+  M.innerHTML=`<div class="chips">${[7,30,90].map(n=>`<button class="chip" aria-pressed="${SITEP===n}" data-s="${n}">${n} dias</button>`).join("")}</div>
+  <div class="row2"><div class="card"><h3 style="font-size:17px">${total} cliques no site</h3><div class="mut" style="font-size:13px;margin-top:4px">Quantas vezes alguém tocou num botão de contato do site, por dia. Conta todo mundo, venha do Google Ads ou não.</div>
+    <div style="display:flex;align-items:flex-end;gap:3px;height:180px;margin-top:14px">${porDia.map((v,i)=>`<div title="${d[i].data.slice(8)}/${d[i].data.slice(5,7)}: ${v}" style="flex:1;height:${Math.max(2,100*v/mxD)}%;background:#D91823;opacity:${v?.7:.15};border-radius:3px 3px 0 0"></div>`).join("")}</div>
+    <div class="mut" style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px">${d.filter((x,i)=>i%passo===0).map(x=>`<span>${x.data.slice(8)}/${x.data.slice(5,7)}</span>`).join("")}</div></div>
+  <div class="card" style="display:grid;gap:12px;align-content:start"><h3 style="font-size:17px">Por botão</h3>${Object.entries(EV).map(([k,n])=>`<div class="bar"><span>${n}</span><b>${tot[k]||0}</b><i style="--w:${100*(tot[k]||0)/mx}%"></i></div>`).join("")}</div></div>`;
+  $$("[data-s]").forEach(b=>b.onclick=()=>{SITEP=+b.dataset.s;rSite()})}
+
+/* ───── Ofertas da semana ───── */
+let OF=null,VAL="";
+const novoId=()=>{const a=new Uint8Array(6);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,"0")).join("")};
+async function reduz(file){const img=await createImageBitmap(file);const s=Math.min(1,600/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  for(const q of [.82,.7,.55,.4]){const u=c.toDataURL("image/jpeg",q);if(u.length<280000)return u}throw new Error("Foto grande demais")}
+async function rOf(){const M=$("#main");if(!OF){M.innerHTML=`<div class="card mut">Carregando…</div>`;try{const r=await api("/farmacia/ofertas");OF=r.ofertas;VAL=r.validade}catch(e){M.innerHTML=`<div class="card err">${esc(e.message)}</div>`;return}}
+  M.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3 style="font-size:17px">Ofertas da semana</h3><div class="mut" style="font-size:13px;margin-top:4px">O que estiver ligado aparece no site em até 2 minutos. Até 12 ofertas. Não coloque remédio que precisa de receita.</div></div><label style="min-width:220px">Validade que aparece no site<input id="ofV" value="${esc(VAL)}" placeholder="Ex.: até 21/12"></label></div>
+    <div id="ofL" style="margin-top:8px">${OF.map((o,i)=>`<div class="of" data-i="${i}">
+      <div><div class="ph">${o.foto?`<img alt="" src="${SERVIDOR}/farmacia/oferta-foto?id=${o.id}&v=${o._v||0}">`:"Sem foto"}</div><label class="btn sm" style="margin-top:6px;width:96px;font-size:13px">Foto<input type="file" accept="image/*" data-foto="${i}" class="hide"></label></div>
+      <div style="display:grid;gap:10px"><div class="f"><label>Produto<input data-k="nome" value="${esc(o.nome)}" maxlength="70"></label><label>Preço (R$)<input data-k="preco" inputmode="decimal" value="${o.preco?(+o.preco).toFixed(2).replace(".",","):""}"></label><label>De (R$, opcional)<input data-k="de" inputmode="decimal" value="${o.de?(+o.de).toFixed(2).replace(".",","):""}"></label></div>
+      <div class="chips"><label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" data-k="ativa" ${o.ativa!==false?"checked":""} style="width:20px;height:20px">Aparece no site</label><button class="btn sm" type="button" data-rm="${i}" style="margin-left:auto">Remover</button></div></div></div>`).join("")||`<p class="mut">Nenhuma oferta ainda.</p>`}</div>
+    <div class="chips" style="margin-top:14px"><button class="btn sm" id="ofAdd" ${OF.length>=12?"disabled":""}>Adicionar oferta</button><button class="btn red" id="ofSalvar" style="margin-left:auto">Salvar ofertas</button></div></div>`;
+  const ler=()=>{$$(".of").forEach(el=>{const o=OF[+el.dataset.i];el.querySelectorAll("[data-k]").forEach(inp=>{o[inp.dataset.k]=inp.type==="checkbox"?inp.checked:inp.value})});VAL=$("#ofV").value};
+  $("#ofAdd").onclick=()=>{ler();OF.push({id:novoId(),nome:"",preco:"",de:"",ativa:true,foto:false});rOf()};
+  $$("[data-rm]").forEach(b=>b.onclick=()=>{ler();OF.splice(+b.dataset.rm,1);rOf()});
+  $$("[data-foto]").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;ler();const o=OF[+inp.dataset.foto];try{toast("Enviando foto…");const url=await reduz(f);
+    if(!(await api("/farmacia/ofertas",{acao:"salvar",validade:VAL,ofertas:OF.map(x=>x===o?{...x,foto:true}:x)})).ok)return;await api("/farmacia/ofertas",{acao:"foto",id:o.id,img:url});o.foto=true;o._v=Date.now();toast("Foto salva");rOf()}catch(e){toast(e.message)}});
+  $("#ofSalvar").onclick=async()=>{ler();if(OF.some(o=>o.ativa&&!String(o.nome).trim()))return toast("Dê um nome para cada oferta ligada");try{const r=await api("/farmacia/ofertas",{acao:"salvar",validade:VAL,ofertas:OF});OF=r.ofertas;toast("Ofertas salvas. O site atualiza em até 2 minutos");rOf()}catch(e){toast(e.message)}}}
+
+/* ───── Equipe ───── */
+async function rEq(){const M=$("#main");if(!adm()){M.innerHTML=`<div class="card">Só o administrador vê esta parte.</div>`;return}
+  M.innerHTML=`<div class="card mut">Carregando…</div>`;let L;try{L=(await api("/farmacia/usuarios")).usuarios}catch(e){M.innerHTML=`<div class="card err">${esc(e.message)}</div>`;return}
+  M.innerHTML=`<div class="row2"><div class="card" style="overflow-x:auto"><h3 style="font-size:17px;margin-bottom:6px">Quem entra no painel</h3><table><thead><tr><th>Nome</th><th>E-mail</th><th>Acesso</th><th></th></tr></thead><tbody>${L.map(u=>`<tr><td>${esc(u.nome)}</td><td>${esc(u.email)}</td><td>${u.papel==="admin"?"Administrador":"Equipe"}</td><td class="n">${u.email!==SESS.me.email?`<button class="btn sm" data-del="${esc(u.email)}">Remover</button>`:""}</td></tr>`).join("")}</tbody></table>
+    <p class="mut" style="font-size:13px;margin:12px 0 0">A equipe vê os números e edita as ofertas. Só o administrador gera a chave do Google Ads, muda metas e cuida da equipe. Este painel é separado do CRM da clínica: cada um tem seus próprios usuários.</p></div>
+  <form class="card" id="nuF" style="display:grid;gap:12px;align-content:start"><h3 style="font-size:17px">Adicionar pessoa</h3><label>Nome<input id="nuN" required></label><label>E-mail<input id="nuE" type="email" required></label><label>Senha inicial (8 ou mais, letras e números)<input id="nuS" type="password" autocomplete="new-password" required></label><label>Acesso<select id="nuP"><option value="equipe">Equipe</option><option value="admin">Administrador</option></select></label><button class="btn red" type="submit">Adicionar</button></form></div>
+  <form class="card" id="seF" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end"><h3 style="font-size:17px;grid-column:1/-1">Trocar minha senha</h3><label>Senha atual<input id="seA" type="password" autocomplete="current-password" required></label><label>Nova senha<input id="seN" type="password" autocomplete="new-password" required></label><button class="btn sm" type="submit">Trocar senha</button></form>`;
+  $$("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("Remover "+b.dataset.del+"? A pessoa perde o acesso na hora."))return;try{await api("/farmacia/usuarios",{acao:"remover",email:b.dataset.del});toast("Removido");rEq()}catch(e){toast(e.message)}});
+  $("#nuF").onsubmit=async e=>{e.preventDefault();try{await api("/farmacia/usuarios",{acao:"criar",nome:$("#nuN").value,email:$("#nuE").value,senha:$("#nuS").value,papel:$("#nuP").value});toast("Pessoa adicionada");rEq()}catch(x){toast(x.message)}};
+  $("#seF").onsubmit=async e=>{e.preventDefault();try{await api("/farmacia/senha",{atual:$("#seA").value,nova:$("#seN").value});toast("Senha trocada");e.target.reset()}catch(x){toast(x.message)}}}
+
+if(SESS&&SESS.token)api("/farmacia/eu").then(r=>{SESS.me=r.me;abrir()}).catch(()=>sair(true));
+</script>
+</body>
+</html>
