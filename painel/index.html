@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://servidor-drmalcolm.oveelhafps.workers.dev; connect-src https://servidor-drmalcolm.oveelhafps.workers.dev; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
 <title>Painel · Drogaria Ita Farma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -31,7 +32,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
 #login{min-height:100vh;display:grid;place-items:center;padding:24px}
 #login .card{width:100%;max-width:400px;display:grid;gap:14px;padding:28px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-.logo i{width:36px;height:36px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+.logo img{height:40px;width:auto;display:block}
 /* app */
 header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .topin{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -61,7 +62,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
 
 <section id="login" aria-labelledby="lgT">
   <div class="card">
-    <div class="logo"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>Ita Farma</div>
+    <div class="logo"><img src="../logo-cor.svg" alt="Drogaria Ita Farma" width="160" height="40"></div>
     <h1 id="lgT" style="font-size:22px">Painel da farmácia</h1>
     <form id="lgF" style="display:grid;gap:12px">
       <label>E-mail<input id="lgE" type="email" autocomplete="username" required></label>
@@ -84,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
 
 <div id="app" class="hide">
   <header class="top"><div class="topin">
-    <div class="logo"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>Ita Farma</div>
+    <div class="logo"><img src="../logo-cor.svg" alt="Drogaria Ita Farma" width="160" height="40"></div>
     <div class="tabs" role="tablist" aria-label="Seções do painel">
       <button class="tab" role="tab" data-t="anuncios" aria-selected="true">Anúncios</button>
       <button class="tab" role="tab" data-t="site" aria-selected="false">Cliques no site</button>
