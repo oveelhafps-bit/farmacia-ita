@@ -38,13 +38,8 @@ troca(r'<p class="lead">Fotografou a receita.*?</p>',
       '<p class="lead">Peça pelo WhatsApp e o motoboy da loja entrega no Jardim Grimaldi, Vila Portuguesa, Sapopemba e arredores. Higiene, beleza, bebê e muito mais.</p>',
       regex=True)
 
-# pedido: sem a aba de receita, começa na lista
-troca(r'<button type="button" role="tab" aria-controls="painel-pedido" class="aba" data-m="receita" aria-selected="true">Tenho receita</button>', '', regex=True)
-troca('class="aba" data-m="lista" aria-selected="false">', 'class="aba" data-m="lista" aria-selected="true">')
-troca('.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));', '.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));')
-troca('<label id="campo2" hidden>', '<label id="campo2">')
-troca('Tenho uma receita e quero um orçamento. Vou mandar a foto agora.</span>', 'Quero um orçamento desta lista:</span>')
-troca('let modo="receita";', 'let modo="lista";')
+# pedido: sem o botão de receita
+troca(r'<a id="rx" [^>]*>.*?</a>', '', regex=True)
 
 # seção "Pedido em três toques" (receita e remédio controlado)
 troca(r'<section class="white sec">\s*<div class="wrap steps-grid">.*?</section>\s*', '', regex=True)
@@ -54,7 +49,8 @@ troca(r'<a class="cat" href="[^"]*"><span class="ic"[^>]*><svg[^>]*>.*?</svg></s
 troca(r'\["Dá para pedir remédio controlado\?","[^"]*"\],', '', regex=True)
 
 # pedidos que vêm do anúncio chegam marcados no WhatsApp da loja
-troca(' $("previa").textContent=msg;const ok=', ' msg+=" (vi no Google)";$("previa").textContent=msg;const ok=')
+troca(' $("previa").textContent=msg;$("link").href=', ' msg+=" (vi no Google)";$("previa").textContent=msg;$("link").href=')
+troca('<span id="previa">Olá! Quero fazer um pedido.</span>', '<span id="previa">Olá! Quero fazer um pedido. (vi no Google)</span>')
 s = re.sub(r'(href="https://wa\.me/5511987656046\?text=)([^"]+?)(")', lambda m: m.group(1)+m.group(2)+'%20(vi%20no%20Google)'+m.group(3), s)
 s = s.replace('href="https://wa.me/5511987656046"', 'href="https://wa.me/5511987656046?text=Ol%C3%A1!%20Vi%20no%20Google%20e%20quero%20fazer%20um%20pedido."')
 s = s.replace('"Olá! Quero a oferta: "+o.nome+" por R$ "+brl(o.preco)+"."', '"Olá! Quero a oferta: "+o.nome+" por R$ "+brl(o.preco)+". (vi no Google)"')
