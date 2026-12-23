@@ -664,20 +664,24 @@ const SERV="https://servidor-drmalcolm.oveelhafps.workers.dev";
 
 /* ===== Google Ads: preencha com o que o Google Ads mostrar ===== */
 const ADS={
-  id:"",          // ex.: "AW-123456789"
+  id:"G-XJKHXSV5PS", // tag do Google da conta de anúncios
   whatsapp:"",    // rótulo da conversão "Clique no WhatsApp"
   ligacao:"",     // rótulo da conversão "Clique para ligar"
   rota:""         // rótulo da conversão "Como chegar"
 };
 let gt=null;
-const adsLiga=()=>{if(gt||!ADS.id)return;window.dataLayer=window.dataLayer||[];gt=function(){dataLayer.push(arguments)};gt("js",new Date());gt("config",ADS.id);
+const adsLiga=()=>{if(gt||!ADS.id)return;window.dataLayer=window.dataLayer||[];gt=function(){dataLayer.push(arguments)};
+  let c=null;try{c=localStorage.getItem("cookies_ita")}catch(e){}
+  const v=c==="sim"?"granted":"denied";
+  gt("consent","default",{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});
+  gt("js",new Date());gt("config",ADS.id);
   const sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(ADS.id);document.head.append(sc)};
 const adsConv=t=>{const k={whatsapp:"whatsapp",receita:"whatsapp",oferta:"whatsapp",ligacao:"ligacao",rota:"rota"}[t];if(gt&&k&&ADS[k])gt("event","conversion",{send_to:ADS.id+"/"+ADS[k]})};
-if(ADS.id){let c=null;try{c=localStorage.getItem("cookies_ita")}catch(e){}
-  if(c==="sim")adsLiga();
-  else if(c!=="nao"){const b=document.createElement("div");b.className="cookie";b.setAttribute("role","region");b.setAttribute("aria-label","Aviso de cookies");
+if(ADS.id){adsLiga();let c=null;try{c=localStorage.getItem("cookies_ita")}catch(e){}
+  if(c!=="sim"&&c!=="nao"){const b=document.createElement("div");b.className="cookie";b.setAttribute("role","region");b.setAttribute("aria-label","Aviso de cookies");
     b.innerHTML='<p>Usamos cookies do Google para saber se nossos anúncios funcionam. Nada do que você escreve no pedido é enviado.</p><div><button type="button" class="btn btn-red" data-c="sim">Aceitar</button><button type="button" class="btn" data-c="nao">Recusar</button></div>';
-    b.addEventListener("click",e=>{const v=e.target.closest("[data-c]");if(!v)return;try{localStorage.setItem("cookies_ita",v.dataset.c)}catch(_){}if(v.dataset.c==="sim")adsLiga();b.remove()});document.body.append(b)}}
+    b.addEventListener("click",e=>{const v=e.target.closest("[data-c]");if(!v)return;try{localStorage.setItem("cookies_ita",v.dataset.c)}catch(_){}
+      if(v.dataset.c==="sim"&&gt)gt("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});b.remove()});document.body.append(b)}}
 if(LOJA.farmaceutico){$("farm-nome").textContent=LOJA.farmaceutico}
 if(LOJA.crf){$("farm-crf").textContent="CRF-SP "+LOJA.crf;$("farm-crf").hidden=false}
 {const raio=LOJA.raio?", até "+LOJA.raio+" da loja":"";const p=[];

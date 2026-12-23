@@ -28,18 +28,21 @@ a.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 
 <script>
 {
 /* Mesmos dados do Google Ads que estão no index.html: mantenha os dois iguais */
-const ADS={id:"",whatsapp:""};
+const ADS={id:"G-XJKHXSV5PS",whatsapp:""};
 const NUM="5511987656046";
 let t="";try{t=new URLSearchParams(location.search).get("m")||""}catch(e){}
 t=t.slice(0,1000);
 const url="https://wa.me/"+NUM+(t?"?text="+encodeURIComponent(t):"");
 document.getElementById("ir").href=url;
-let ok=false;try{ok=localStorage.getItem("cookies_ita")==="sim"}catch(e){}
-const vai=()=>location.replace(url);
-if(ADS.id&&ok){window.dataLayer=window.dataLayer||[];const g=function(){dataLayer.push(arguments)};g("js",new Date());g("config",ADS.id);
-  if(ADS.whatsapp)g("event","conversion",{send_to:ADS.id+"/"+ADS.whatsapp,event_callback:vai});
+let c=null;try{c=localStorage.getItem("cookies_ita")}catch(e){}
+const v=c==="sim"?"granted":"denied";
+let foi=false;const vai=()=>{if(foi)return;foi=true;location.replace(url)};
+if(ADS.id){window.dataLayer=window.dataLayer||[];const g=function(){dataLayer.push(arguments)};
+  g("consent","default",{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});
+  g("js",new Date());g("config",ADS.id,{event_callback:vai});
+  if(ADS.whatsapp)g("event","conversion",{send_to:ADS.whatsapp});
   const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(ADS.id);document.head.append(s);
-  setTimeout(vai,1200)}
+  setTimeout(vai,1500)}
 else setTimeout(vai,400);
 }
 </script>
