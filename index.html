@@ -623,7 +623,7 @@ const monta=()=>{const nb=$("nome").value.trim(),t=$("texto").value.trim(),q="Ol
  else if(modo==="lista"){const it=t.split(/\n|;|,/).map(x=>x.trim()).filter(Boolean);msg=q+"Quero um orçamento desta lista:"+(it.length?"\n"+it.map(x=>"• "+x).join("\n"):"")}
  else msg=q+"Quero saber se meu remédio entra no Farmácia Popular"+(t?": "+t+".":".");
  $("previa").textContent=msg;const ok=!!nb&&(modo!=="lista"||!!t);const a=$("link");
- if(ok){a.href="https://wa.me/5511987656046?text="+encodeURIComponent(msg);a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}
+ if(ok){a.href="/pedido-enviado/?m="+encodeURIComponent(msg);a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}
  $("rodape").textContent=ok?M[modo].nota:(!nb?"Preencha seu nome e bairro para continuar.":"Escreva o que você precisa para continuar.")};
 document.querySelectorAll(".aba").forEach(b=>b.addEventListener("click",()=>{modo=b.dataset.m;document.querySelectorAll(".aba").forEach(x=>x.setAttribute("aria-selected",x===b));const m=M[modo];$("campo2").hidden=!m.campo;if(m.campo){$("rotulo").textContent=m.rotulo;$("texto").placeholder=m.dica}$("texto").value="";monta()}));
 $("texto").addEventListener("input",monta);$("nome").addEventListener("input",monta);monta();
