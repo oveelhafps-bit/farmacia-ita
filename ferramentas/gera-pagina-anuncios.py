@@ -45,7 +45,6 @@ troca('.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));', '.tab
 troca('<label id="campo2" hidden>', '<label id="campo2">')
 troca('Tenho uma receita e quero um orçamento. Vou mandar a foto agora.</span>', 'Quero um orçamento desta lista:</span>')
 troca('let modo="receita";', 'let modo="lista";')
-troca('Item e quantidade. Ex.: 2 caixas de dipirona 500mg', 'Item e quantidade. Ex.: fralda G, protetor solar 50', n=2)
 
 # seção "Pedido em três toques" (receita e remédio controlado)
 troca(r'<section class="white sec">\s*<div class="wrap steps-grid">.*?</section>\s*', '', regex=True)

@@ -117,6 +117,9 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid va
 .form label{display:grid;gap:7px;font-size:14px;font-weight:800}
 .form input{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;min-height:52px;transition:box-shadow .15s}
 .form input:focus{outline:none;box-shadow:0 0 0 4px var(--yellow)}
+.form input:-webkit-autofill,.form input:-webkit-autofill:hover{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 40px #fff inset;caret-color:var(--ink);transition:background-color 9999s}
+.form input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 40px #fff inset,0 0 0 4px var(--yellow)}
+.form input::selection,.form textarea::selection{background:var(--yellow);color:var(--ink)}
 .form .btn[aria-disabled=true]{background:#E9DCDC;color:#8A7A7A;border-color:#BFAEAE;box-shadow:none;pointer-events:none}
 .entrega{margin:2px 12px 6px;font-size:13.5px;line-height:1.5;color:var(--muted);border-top:2px dashed var(--rose-2);padding-top:12px}
 .entrega b{color:var(--ink)}
@@ -599,7 +602,7 @@ const monta=()=>{const nb=$("nome").value.trim(),t=$("texto").value.trim(),q="Ol
  if(ok){a.href="/pedido-enviado/?m="+encodeURIComponent(msg);a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}
  $("rodape").textContent=ok?M[modo].nota:(!nb?"Preencha seu nome e bairro para continuar.":"Escreva o que você precisa para continuar.")};
 document.querySelectorAll(".aba").forEach(b=>b.addEventListener("click",()=>{modo=b.dataset.m;document.querySelectorAll(".aba").forEach(x=>x.setAttribute("aria-selected",x===b));const m=M[modo];$("campo2").hidden=!m.campo;if(m.campo){$("rotulo").textContent=m.rotulo;$("texto").placeholder=m.dica}$("texto").value="";monta()}));
-$("texto").addEventListener("input",monta);$("nome").addEventListener("input",monta);monta();
+$("texto").addEventListener("input",monta);["input","change","blur"].forEach(t=>$("nome").addEventListener(t,monta));monta();
 
 
 const F=[["Entregam no meu bairro?","Atendemos Jardim Grimaldi, Vila Portuguesa, Sapopemba, toda a Av. Sapopemba e arredores. Se o seu bairro não está na lista, pergunte no WhatsApp que a gente confirma."],["Como funciona o Farmácia Popular?","Os remédios e insumos do programa saem de graça. A retirada é na loja: traga receita válida com o nome do paciente, documento com foto e CPF do paciente. Quer saber se o seu remédio entra? Pergunte no WhatsApp antes de vir."],["Como eu pago?","Pix, débito, crédito em até 6x sem juros (parcela mínima de R$ 30) ou dinheiro, também na entrega. Avise se precisar de troco."]];
