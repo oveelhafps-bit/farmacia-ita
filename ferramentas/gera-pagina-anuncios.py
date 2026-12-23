@@ -54,6 +54,12 @@ troca(r'<a class="cat" href="[^"]*"><span class="ic"[^>]*><svg[^>]*>.*?</svg></s
 # pergunta sobre remédio controlado
 troca(r'\["Dá para pedir remédio controlado\?","[^"]*"\],', '', regex=True)
 
+# pedidos que vêm do anúncio chegam marcados no WhatsApp da loja
+troca(' $("previa").textContent=msg;const ok=', ' msg+=" (vi no Google)";$("previa").textContent=msg;const ok=')
+s = re.sub(r'(href="https://wa\.me/5511987656046\?text=)([^"]+?)(")', lambda m: m.group(1)+m.group(2)+'%20(vi%20no%20Google)'+m.group(3), s)
+s = s.replace('href="https://wa.me/5511987656046"', 'href="https://wa.me/5511987656046?text=Ol%C3%A1!%20Vi%20no%20Google%20e%20quero%20fazer%20um%20pedido."')
+s = s.replace('"Olá! Quero a oferta: "+o.nome+" por R$ "+brl(o.preco)+"."', '"Olá! Quero a oferta: "+o.nome+" por R$ "+brl(o.preco)+". (vi no Google)"')
+
 saida = RAIZ / "farmacia-grimaldi" / "index.html"
 saida.parent.mkdir(exist_ok=True)
 saida.write_text(s, encoding="utf-8")
