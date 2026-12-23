@@ -562,10 +562,13 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid va
     <div class="box serv">
       <h2 class="display">Cuidado no balcão</h2>
       <ul>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><b>Aferição de pressão</b><span>sem agendar</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg><b>Teste de glicemia</b><span>em minutos</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M15 5l4 4M17 7L8 16l-3 1 1-3 9-9M5 19l-3 3"/></svg><b>Aplicação de injeções</b><span>com o farmacêutico</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><b>Aferição de pressão</b></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg><b>Teste de glicemia</b></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="20" rx="3"/><path d="M8 9h8M12 13v4"/></svg><b>Teste de Covid</b></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 00-4 0v10.8a4 4 0 104 0z"/><path d="M12 10v6"/></svg><b>Medição de temperatura</b></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M15 5l4 4M17 7L8 16l-3 1 1-3 9-9M5 19l-3 3"/></svg><b>Aplicação de injetáveis</b></li>
       </ul>
+      <p style="margin:0;font-size:14px;color:#FFE3E5">Sem agendar. Para injetáveis, traga a receita.</p>
     </div>
   </div>
 </section>
@@ -641,24 +644,26 @@ document.querySelectorAll(".hours dd[data-d]").forEach(x=>{if(x.dataset.d==="0"?
 
 /* ===== Dados da loja: preencha aqui ===== */
 const LOJA={
-  razao:"",            // razão social
-  cnpj:"",             // 00.000.000/0001-00
+  razao:"Itafarmacêutica Ltda. EPP", // razão social
+  cnpj:"03.741.622/0001-69",
   afe:"",              // AFE da Anvisa
   licenca:"",          // licença sanitária
-  farmaceutico:"",     // nome completo
-  crf:"",              // número do CRF-SP
-  taxa:"",             // taxa de entrega, ex.: "5,00"  ("0" = grátis)
+  farmaceutico:"Malcolm de Paula Spercel",
+  crf:"33961",
+  taxa:"3,99",         // taxa de entrega ("0" = grátis)
+  raio:"6 km",         // até onde entrega
   gratisAcima:"",      // entrega grátis acima de, ex.: "50,00"
-  prazo:"",            // ex.: "30 a 50 minutos"
-  corte:""             // ex.: "19h" (pedidos até esse horário saem no mesmo dia)
+  prazo:"até 120 minutos",
+  corte:"19h30"        // pedidos até esse horário saem no mesmo dia
 };
 const SERV="https://servidor-drmalcolm.oveelhafps.workers.dev";
 if(LOJA.farmaceutico){$("farm-nome").textContent=LOJA.farmaceutico}
 if(LOJA.crf){$("farm-crf").textContent="CRF-SP "+LOJA.crf;$("farm-crf").hidden=false}
-{const p=[];if(LOJA.taxa)p.push(LOJA.taxa==="0"?"Entrega grátis.":"Taxa de R$ "+LOJA.taxa+(LOJA.gratisAcima?", grátis em pedidos acima de R$ "+LOJA.gratisAcima:"")+".");
- if(LOJA.prazo)p.push("Prazo médio de "+LOJA.prazo+" em horário comercial.");if(LOJA.corte)p.push("Pedidos até as "+LOJA.corte+" são entregues no mesmo dia.");
- if(p.length)$("entrega").append(" "+p.join(" "));
- if(LOJA.taxa||LOJA.prazo){const r=(LOJA.taxa?(LOJA.taxa==="0"?"A entrega é grátis. ":"A taxa é de R$ "+LOJA.taxa+(LOJA.gratisAcima?", grátis acima de R$ "+LOJA.gratisAcima:"")+". "):"")+(LOJA.prazo?"O prazo médio é de "+LOJA.prazo+" depois da confirmação do pedido. ":"")+"Atendemos Jardim Grimaldi, Vila Portuguesa, Sapopemba, toda a Av. Sapopemba e arredores.";
+{const raio=LOJA.raio?", até "+LOJA.raio+" da loja":"";const p=[];
+ if(LOJA.taxa)p.push(LOJA.taxa==="0"?"Entrega grátis.":"Taxa de R$ "+LOJA.taxa+".");
+ if(LOJA.prazo||LOJA.corte)p.push("Entrega no mesmo dia"+(LOJA.prazo?", em "+LOJA.prazo:"")+(LOJA.corte?", para pedidos até as "+LOJA.corte:"")+".");
+ if(raio||p.length){const e=$("entrega");e.lastChild.textContent=" e arredores"+raio+".";if(p.length)e.append(" "+p.join(" "))}
+ if(LOJA.taxa||LOJA.prazo){const r=(LOJA.taxa?(LOJA.taxa==="0"?"A entrega é grátis":"A taxa é de R$ "+LOJA.taxa)+(LOJA.raio?", para endereços até "+LOJA.raio+" da loja":"")+". ":"")+(LOJA.prazo?"A entrega é no mesmo dia, em "+LOJA.prazo+(LOJA.corte?", para pedidos feitos até as "+LOJA.corte:"")+". ":"")+"Atendemos Jardim Grimaldi, Vila Portuguesa, Sapopemba, toda a Av. Sapopemba e arredores.";
   window.__faqExtra=["Quanto custa e quanto demora a entrega?",r]}}
 {const L=[];L.push("Drogaria Ita Farma"+(LOJA.razao?" · "+LOJA.razao:"")+(LOJA.cnpj?", CNPJ "+LOJA.cnpj:""));if(LOJA.farmaceutico)L.push("Farmacêutico responsável: "+LOJA.farmaceutico+(LOJA.crf?", CRF-SP "+LOJA.crf:""));
  if(LOJA.afe)L.push("AFE Anvisa "+LOJA.afe);if(LOJA.licenca)L.push("Licença sanitária nº "+LOJA.licenca);if(L.length===1&&!LOJA.razao&&!LOJA.cnpj)L.length=0;
