@@ -55,10 +55,27 @@ s = re.sub(r'(href="https://wa\.me/5511987656046\?text=)([^"]+?)(")', lambda m: 
 s = s.replace('href="https://wa.me/5511987656046"', 'href="https://wa.me/5511987656046?text=Ol%C3%A1!%20Vi%20no%20Google%20e%20quero%20fazer%20um%20pedido."')
 s = s.replace('"Olá! Quero a oferta: "+o.nome+" por R$ "+brl(o.preco)+"."', '"Olá! Quero a oferta: "+o.nome+" por R$ "+brl(o.preco)+". (vi no Google)"')
 
+# --- sem remédio de receita (exigência do Google para farmácia sem certificação) ---
+troca(r'<meta name="description" content="[^"]*">',
+      '<meta name="description" content="Drogaria Ita Farma no Jardim Grimaldi, São Paulo. Peça pelo WhatsApp com entrega por motoboy em até 2 horas: higiene, beleza, bebê e farmacêutico no balcão.">', regex=True)
+troca(r'<meta property="og:title" content="[^"]*">',
+      '<meta property="og:title" content="Drogaria Ita Farma – farmácia do bairro com entrega">', regex=True)
+# Farmácia Popular (remédios do programa pedem receita): menu, atalho, cartão, seção e pergunta
+s = re.sub(r'<a href="#popular">Farmácia Popular</a>', '', s)
+troca(r'<div class="mini">\s*</div>', '', regex=True)
+troca(r'<a class="cat hot" href="#popular">.*?</a>\s*', '', regex=True)
+troca(r'<section class="dark sec" id="popular">.*?</section>\s*', '', regex=True)
+troca(r'\["Como funciona o Farmácia Popular\?","[^"]*"\],', '', regex=True)
+troca(r'<span class="chip"><svg(?:(?!</span>).)*?</svg>Farmácia Popular</span>\s*', '', regex=True)
+# injetáveis pedem receita
+troca(r'<li><svg[^>]*>(?:(?!</li>).)*?<b>Aplicação de injetáveis</b></li>\s*', '', regex=True)
+troca('Sem agendar. Para injetáveis, traga a receita.', 'Sem agendar, é só chegar.')
+troca('Tira dúvidas sobre remédios, genéricos e interações, no balcão ou pelo WhatsApp.', 'Tira dúvidas no balcão ou pelo WhatsApp.')
+
 saida = RAIZ / "farmacia-grimaldi" / "index.html"
 saida.parent.mkdir(exist_ok=True)
 saida.write_text(s, encoding="utf-8")
-for palavra in ["receita original", "Tenho receita", "controlado", "Medicamentos e genéricos", "Fotografou"]:
+for palavra in [" receita", "Receita", "controlado", "Medicamentos e genéricos", "Fotografou", "injet", "Farmácia Popular", "remédio", "Remédio", "remédios"]:
     if palavra in s:
         sys.exit(f"Sobrou '{palavra}' na página dos anúncios.")
 print("ok:", saida.relative_to(RAIZ))
